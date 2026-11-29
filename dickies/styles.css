@@ -59,3 +59,10 @@
 #pop-up .programme article p{margin:12px auto 0;font-weight:400;line-height:1}
 #pop-up .popup-button{margin:120px 0 0;min-height:0}
 
+
+/* Header type: one size step larger. */
+.site-header .brand,.site-header .invite{font-size:2.291667vw}
+.site-header nav{font-size:max(16px,1.25vw)}
+@media(max-width:900px){.site-header .brand,.site-header .invite{font-size:clamp(16px,2.291667vw,22px)}.site-header nav{font-size:16px}}
+@media(max-width:480px){.site-header .brand,.site-header .invite{font-size:16px}}
+
