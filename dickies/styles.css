@@ -46,3 +46,16 @@
 @media(max-width:900px){#pop-up{margin-top:90px}}
 
 
+
+/* Match 웹_최종 (582:2028): 120 / 24 / 12 / 120 / 12 / 120px. */
+#pop-up{margin-top:120px;display:flex;flex-direction:column;gap:0}
+#pop-up .storefront{margin:0;width:100%;height:auto;aspect-ratio:1840/1036}
+#pop-up .popup-heading{margin:24px 0 0}
+#pop-up>.location{margin:12px 0 0;line-height:.8;font-weight:600}
+#pop-up .programme{margin:120px 0 0}
+#pop-up .programme h3{margin:0 auto 12px}
+#pop-up .programme article+article{margin-top:12px}
+#pop-up .programme h4{font-weight:600;line-height:.8}
+#pop-up .programme article p{margin:12px auto 0;font-weight:400;line-height:1}
+#pop-up .popup-button{margin:120px 0 0;min-height:0}
+
