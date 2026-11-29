@@ -40,3 +40,7 @@
 #pop-up .popup-heading + .storefront{margin-top:24px}
 #pop-up .storefront + .popup-button{margin-top:24px}
 
+
+/* Gap between the heritage description and popup title bar. */
+#pop-up{margin-top:200px}
+
