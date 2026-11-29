@@ -42,5 +42,7 @@
 
 
 /* Gap between the heritage description and popup title bar. */
-#pop-up{margin-top:200px}
+#pop-up{margin-top:10.416667vw}
+@media(max-width:900px){#pop-up{margin-top:90px}}
+
 
