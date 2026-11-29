@@ -35,3 +35,8 @@
 #pop-up .popup-heading + .storefront{margin-top:60px}
 #pop-up .location + .popup-button{margin-top:60px}
 
+
+/* Final popup image: 24px clear space to both title and closing bar. */
+#pop-up .popup-heading + .storefront{margin-top:24px}
+#pop-up .storefront + .popup-button{margin-top:24px}
+
