@@ -30,3 +30,8 @@
   .popup-button{margin-top:120px}
 }
 
+
+/* Exact final-section gaps, independent of viewport width. */
+#pop-up .popup-heading + .storefront{margin-top:60px}
+#pop-up .location + .popup-button{margin-top:60px}
+
