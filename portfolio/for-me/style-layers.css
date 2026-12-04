@@ -1,0 +1,69 @@
+@font-face {
+  font-family: Pretendard;
+  src: url("pretendard.woff2") format("woff2");
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #000; }
+.showcase {
+  container-type: inline-size;
+  margin-inline: auto;
+  font-family: "Sandoll GothicNeo1", Pretendard, "Apple SD Gothic Neo", sans-serif;
+  font-size: clamp(16px, 1.45833vw, 36px);
+  line-height: 1.5;
+  letter-spacing: -.02em;
+  word-break: keep-all;
+}
+.art { display: block; width: 100%; height: auto; }
+p, h2, dl, dd { margin: 0; }
+h2 { font: inherit; }
+.overview {
+  display: grid;
+  grid-template-columns: 60% 20% 20%;
+  min-height: 36.04167cqw;
+  align-content: start;
+  padding: 2.08333cqw;
+}
+.overview p { max-width: 42.4cqw; }
+dt, dd { font: inherit; }
+.split { display: grid; grid-template-columns: 1fr 1fr; }
+.split .art { grid-column: 2; align-self: start; }
+.copy { padding: 2.08333cqw; }
+.copy p { max-width: 43cqw; margin-top: 8.17708cqw; }
+.spaced { margin-top: 20.83333cqw; }
+.cream-posters { margin-top: 20.3125cqw; }
+.gallery-motion { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.gallery-motion.is-playing { opacity: 1; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .showcase { font-size: 16px; }
+  .overview { grid-template-columns: 1fr 1fr; gap: 28px; padding: 32px 20px 52px; }
+  .overview p { grid-column: 1 / -1; }
+  .overview p, .copy p { max-width: none; }
+  .split { grid-template-columns: 1fr; }
+  .split .art { grid-column: 1; }
+  .copy { padding: 32px 20px; }
+  .copy p { margin-top: 20px; }
+  .spaced { margin-top: 15cqw; }
+  .cream-posters { margin-top: 15cqw; }
+}
+
+.composite { position: relative; overflow: hidden; }
+.raster-layer, .vector-layer { position: absolute; }
+.vector-layer { inset: 0; width: 100%; height: 100%; }
+.raster-layer { overflow: hidden; }
+.raster-layer img {
+  display: block;
+  position: absolute;
+  max-width: none;
+}

@@ -24,5 +24,5 @@ if (video) {
     syncPlayback();
   }, { threshold: 0.2 });
 
-  observer.observe(video.closest('svg'));
+  observer.observe(video.closest('.composite'));
 }
