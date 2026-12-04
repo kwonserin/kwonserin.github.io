@@ -1,75 +1,59 @@
 @font-face {
-  font-family: "Portfolio Pretendard";
-  src: url("../pretendard.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 100 900;
+  font-family: Pretendard;
+  src: url("pretendard.woff2") format("woff2");
   font-display: swap;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #fff;
-  color: #000;
-  font-family: "Sandoll GothicNeo1", "Portfolio Pretendard", "Apple SD Gothic Neo", sans-serif;
-  font-weight: 300;
-}
-
-h1, h2, p, dl, dd { margin: 0; }
-h1, h2 { font: inherit; }
-
+body { margin: 0; background: #fff; color: #000; }
 .showcase {
-  --edge: 2.083333vw;
-  font-size: 1.458333vw;
+  container-type: inline-size;
+  margin-inline: auto;
+  font-family: "Sandoll GothicNeo1", Pretendard, "Apple SD Gothic Neo", sans-serif;
+  font-size: clamp(16px, 1.45833vw, 36px);
   line-height: 1.5;
-  letter-spacing: -0.02em;
+  letter-spacing: -.02em;
+  word-break: keep-all;
 }
-
-.hero {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  background: #192675;
-}
-
-.hero h1 { width: 20.833333vw; }
-.hero img { display: block; width: inherit; height: auto; }
-
+.art { display: block; width: 100%; height: auto; }
+p, h2, dl, dd { margin: 0; }
+h2 { font: inherit; }
 .overview {
   display: grid;
-  grid-template-columns: 57.5vw 19.166667vw 1fr;
-  min-height: 31.25vw;
-  padding: var(--edge);
-  text-transform: uppercase;
+  grid-template-columns: 60% 20% 20%;
+  min-height: 36.04167cqw;
+  align-content: start;
+  padding: 2.08333cqw;
 }
-
-.overview > p { max-width: 45.46875vw; }
-.artwork { display: block; width: 100%; height: auto; }
-
-.split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  text-transform: uppercase;
+.overview p { max-width: 42.4cqw; }
+dt, dd { font: inherit; }
+.split { display: grid; grid-template-columns: 1fr 1fr; }
+.split .art { grid-column: 2; align-self: start; }
+.copy { padding: 2.08333cqw; }
+.copy p { max-width: 43cqw; margin-top: 8.17708cqw; }
+.spaced { margin-top: 20.83333cqw; }
+.cream-posters { margin-top: 20.3125cqw; }
+.gallery-motion { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.gallery-motion.is-playing { opacity: 1; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-
-.split__copy { padding: var(--edge); }
-.split__copy p { max-width: 41.197917vw; margin-top: 8.177083vw; }
-.split--concept .split__copy p { max-width: 37.135417vw; }
-.space { height: 20.833333vw; }
-
 @media (max-width: 700px) {
-  .showcase { --edge: 20px; font-size: 16px; }
-  .hero h1 { width: min(42vw, 210px); }
-  .overview {
-    grid-template-columns: 1fr 2fr;
-    gap: 24px;
-    padding-block: 24px 48px;
-  }
-  .overview > p { grid-column: 1 / -1; max-width: none; }
+  .showcase { font-size: 16px; }
+  .overview { grid-template-columns: 1fr 1fr; gap: 28px; padding: 32px 20px 52px; }
+  .overview p { grid-column: 1 / -1; }
+  .overview p, .copy p { max-width: none; }
   .split { grid-template-columns: 1fr; }
-  .split__copy { padding-block: 24px 48px; }
-  .split .split__copy p { max-width: none; margin-top: 24px; }
-  .desktop-break { display: none; }
-  .space { height: 18vw; }
+  .split .art { grid-column: 1; }
+  .copy { padding: 32px 20px; }
+  .copy p { margin-top: 20px; }
+  .spaced { margin-top: 15cqw; }
+  .cream-posters { margin-top: 15cqw; }
 }
