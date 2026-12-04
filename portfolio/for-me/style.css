@@ -1,0 +1,75 @@
+@font-face {
+  font-family: "Portfolio Pretendard";
+  src: url("../pretendard.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font-family: "Sandoll GothicNeo1", "Portfolio Pretendard", "Apple SD Gothic Neo", sans-serif;
+  font-weight: 300;
+}
+
+h1, h2, p, dl, dd { margin: 0; }
+h1, h2 { font: inherit; }
+
+.showcase {
+  --edge: 2.083333vw;
+  font-size: 1.458333vw;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.hero {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: #192675;
+}
+
+.hero h1 { width: 20.833333vw; }
+.hero img { display: block; width: inherit; height: auto; }
+
+.overview {
+  display: grid;
+  grid-template-columns: 57.5vw 19.166667vw 1fr;
+  min-height: 31.25vw;
+  padding: var(--edge);
+  text-transform: uppercase;
+}
+
+.overview > p { max-width: 45.46875vw; }
+.artwork { display: block; width: 100%; height: auto; }
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-transform: uppercase;
+}
+
+.split__copy { padding: var(--edge); }
+.split__copy p { max-width: 41.197917vw; margin-top: 8.177083vw; }
+.split--concept .split__copy p { max-width: 37.135417vw; }
+.space { height: 20.833333vw; }
+
+@media (max-width: 700px) {
+  .showcase { --edge: 20px; font-size: 16px; }
+  .hero h1 { width: min(42vw, 210px); }
+  .overview {
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+    padding-block: 24px 48px;
+  }
+  .overview > p { grid-column: 1 / -1; max-width: none; }
+  .split { grid-template-columns: 1fr; }
+  .split__copy { padding-block: 24px 48px; }
+  .split .split__copy p { max-width: none; margin-top: 24px; }
+  .desktop-break { display: none; }
+  .space { height: 18vw; }
+}
