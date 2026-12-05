@@ -811,6 +811,7 @@
 </div></section>
   <section class="split"><div class="copy copy-concept"><h2><span class="figma-line">FOR-ME는 나의 특성을 다섯 가지 물성으로</span> <span class="figma-line">해석한 가상의 스킨케어 브랜드입니다.</span></h2><p><span class="figma-line">유동, 확장, 집요, 탐구, 집중이라는 키워드에서 출발해,</span> <span class="figma-line">나를 이루는 태도를 제형의 질감과 움직임으로 표현했습니다.</span> <span class="figma-line">변화에 유연하게 반응하고, 연결을 통해 생각을 넓히며, 궁금한</span> <span class="figma-line">것은 가까이 들여다보고 끝까지 붙드는 나의 모습을 담았습니다.</span> <span class="figma-line">한 가지에 깊이 몰입하는 순간까지, 각각의 성향을 흐름과 팽창,</span> <span class="figma-line">점성과 투명함, 밀도로 풀어냈습니다.</span></p></div><img class="art" src="concept-card.jpg" width="1920" height="2160" alt="FOR-ME 명함과 브랜드 콘셉트 목업" decoding="async" loading="lazy"></section>
   <section class="spaced cream-posters" aria-label="크림 포스터"><div class="art composite" style="aspect-ratio:1920/1080">
+<video class="gallery-motion showcase-mockup-motion" src="%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5%E1%84%86%E1%85%A9%E1%84%89%E1%85%A7%E1%86%AB.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position:absolute;inset:0;z-index:2"></video>
 <div class="raster-layer" style="left:0.0000000%;top:0.0000000%;width:100.0000000%;height:100.0000000%"><img src="cream-posters.png" alt="외벽에 나란히 걸린 FOR-ME 크림 포스터 세 장" width="1672" height="941" style="left:0.0000000%;top:-0.0265816%;width:99.9999792%;height:100.0527660%" loading="lazy" decoding="async"></div>
 <svg xmlns="http://www.w3.org/2000/svg" class="vector-layer" width="1920" height="1080" viewBox="0 4779 1920 1080" fill="none"><g>
 <g>
@@ -1793,6 +1794,7 @@
 </svg>
 </div></section>
   <section class="spaced laptop" aria-label="웹사이트 목업"><div class="art composite" style="aspect-ratio:1920/1081">
+<video class="gallery-motion showcase-mockup-motion" src="%E1%84%8B%E1%85%B0%E1%86%B8%E1%84%86%E1%85%A9%E1%84%89%E1%85%A7%E1%86%AB.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position:absolute;inset:0;z-index:2"></video>
 <div class="raster-layer" style="left:0.0000000%;top:0.0000000%;width:100.0000000%;height:100.0000000%"><img src="laptop-new.jpg" alt="노트북에 표시된 FOR-ME 브랜드 웹 화면" width="3840" height="2162" style="left:0.0000000%;top:0.0000000%;width:100.0001280%;height:100.0000670%" loading="lazy" decoding="async"></div>
 <svg xmlns="http://www.w3.org/2000/svg" class="vector-layer" width="1920" height="1081" viewBox="0 8820 1920 1081" fill="none"><rect width="924.8" height="578" transform="translate(504.602 9011)" fill="white" />
 <g>
@@ -2015,5 +2017,26 @@
 </svg>
 </div></section>
 </main>
+<script>
+  const mockupMotionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const mockupVideo of document.querySelectorAll('.showcase-mockup-motion')) {
+    let inView = false;
+    const updatePlayback = () => {
+      if (mockupMotionPreference.matches || !inView) {
+        mockupVideo.pause();
+        if (mockupMotionPreference.matches) mockupVideo.classList.remove('is-playing');
+        return;
+      }
+      mockupVideo.play().catch(() => mockupVideo.classList.remove('is-playing'));
+    };
+    mockupVideo.addEventListener('playing', () => mockupVideo.classList.add('is-playing'));
+    mockupVideo.addEventListener('error', () => mockupVideo.classList.remove('is-playing'));
+    mockupMotionPreference.addEventListener('change', updatePlayback);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updatePlayback();
+    }, { threshold: 0.2 }).observe(mockupVideo.parentElement);
+  }
+</script>
 </body>
 </html>
