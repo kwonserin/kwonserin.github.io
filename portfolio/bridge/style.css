@@ -81,6 +81,7 @@ body {
   padding: calc(40 * var(--unit));
   background: #f5f5f5;
   font-size: calc(28 * var(--unit));
+  font-weight: 300;
   line-height: 1.5;
   letter-spacing: calc(-0.56 * var(--unit));
 }
