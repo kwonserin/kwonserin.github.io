@@ -75,6 +75,18 @@
 .component-motion.playing .component-reading-track,.component-motion.playing.component-continue img{animation-play-state:running}
 @media(prefers-reduced-motion:reduce){.component-motion.loaded{visibility:hidden}}
 </style>
+<style>
+.millie-outro-motion{position:absolute;inset:0;overflow:hidden;pointer-events:none;visibility:hidden;background:#ffef03}
+.millie-outro-motion.ready{visibility:visible}
+.millie-outro-line{position:absolute;left:0;right:0;height:17.7777778%;background-repeat:repeat-x;background-size:294.21875% 100%}
+.millie-outro-line.first{top:4.6296296%;background-image:url(media/outro-line-1.svg);animation:millie-outro-left 14s linear infinite paused}
+.millie-outro-line.second{top:20%;background-image:url(media/outro-line-2.svg);animation:millie-outro-right 14s linear infinite paused}
+.millie-outro-hand{position:absolute;left:27.0833333%;top:19.4444444%;width:38.5416667%;height:auto;display:block}
+.millie-outro-motion.playing .millie-outro-line{animation-play-state:running}
+@keyframes millie-outro-left{from{background-position:0% 0}to{background-position:151.48833467417538% 0}}
+@keyframes millie-outro-right{from{background-position:116.4923572003218% 0}to{background-position:-34.99597747385358% 0}}
+@media(prefers-reduced-motion:reduce){.millie-outro-motion.ready{visibility:hidden}}
+</style>
 </head>
 <body>
 <main aria-labelledby="project-title">
@@ -230,6 +242,30 @@
 <section aria-labelledby="part-10">
 <h2 class="sr" id="part-10">Stay Tuned For Vivid Reading · Redefining Digital Library Experience</h2>
 <img class="plate" src="media/10-outro.webp" width="1920" height="1080" alt="" decoding="async" loading="lazy">
+<div class="millie-outro-motion" aria-hidden="true">
+<div class="millie-outro-line first"></div>
+<div class="millie-outro-line second"></div>
+<img class="millie-outro-hand" src="media/outro-hand.webp" width="740" height="870" alt="" decoding="async">
+</div>
+<script>
+(() => {
+ const layer = document.querySelector('.millie-outro-motion');
+ const assets = ['media/outro-hand.webp','media/outro-line-1.svg','media/outro-line-2.svg'];
+ Promise.all(assets.map(src => new Promise((resolve,reject) => {
+  const image = new Image();
+  image.onload = resolve; image.onerror = reject; image.src = src;
+ }))).then(() => {
+  layer.classList.add('ready');
+  let onscreen = !('IntersectionObserver' in window);
+  const update = () => layer.classList.toggle('playing', onscreen && !document.hidden);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+   onscreen = entry.isIntersecting; update();
+  }).observe(layer);
+  document.addEventListener('visibilitychange',update);
+  update();
+ }).catch(() => {});
+})();
+</script>
 
 </section>
 </main>
