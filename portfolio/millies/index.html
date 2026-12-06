@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#feee02">
+<meta name="description" content="밀리의 서재에서 읽을 책을 탐색하고 고르는 흐름을 재설계한 권세린의 UX/UI 리디자인 프로젝트입니다.">
+<title>Millie’s Library — 권세린</title>
+<style>:root{color-scheme:dark;background:#101010}*{box-sizing:border-box}body{margin:0}main{width:100%;margin:0 auto}section{position:relative;margin:0}.plate{display:block;width:100%;height:auto}.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.phone-motion{position:absolute;inset:auto;left:33.6932292%;top:24.6861026%;width:32.7489583%;height:59.7045156%;overflow:hidden;border-radius:17% / 7.5%;box-shadow:none}.phone-motion video{position:absolute;display:block;max-width:none;width:454.9763033%;height:118.1619256%;left:-177.4881517%;top:-9.4091904%;visibility:hidden;pointer-events:none}.phone-motion.is-playing video{visibility:visible}.motion-toggle{position:absolute;z-index:1;right:10px;bottom:10px;min-width:32px;min-height:32px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.85);color:#fff;cursor:pointer;font:700 14px/1 system-ui;opacity:0}.phone-motion:hover .motion-toggle,.motion-toggle:focus-visible{opacity:1}.motion-toggle:focus-visible{outline:2px solid #fff;outline-offset:2px}@media(hover:none){.motion-toggle{opacity:1;right:4px;bottom:4px;min-width:28px;min-height:28px;font-size:12px}}</style>
+</head>
+<body>
+<main aria-labelledby="project-title">
+<h1 class="sr" id="project-title">밀리의 서재 UX/UI 리디자인</h1>
+<section aria-labelledby="part-1">
+<h2 class="sr" id="part-1">Millie’s Library · Reading mobile app redesign</h2>
+<img class="plate" src="media/01-hero.webp" width="1920" height="1080" alt="" fetchpriority="high">
+
+</section>
+<section aria-labelledby="part-2">
+<h2 class="sr" id="part-2">Project Overview</h2>
+<img class="plate" src="media/02-overview.webp" width="1920" height="728" alt="" decoding="async" loading="lazy">
+
+</section>
+<section aria-labelledby="part-3">
+<h2 class="sr" id="part-3">User Voice / Problem & Solution</h2>
+<img class="plate" src="media/03-research.webp" width="1920" height="2802" alt="" decoding="async" loading="lazy">
+
+</section>
+<section aria-labelledby="part-4">
+<h2 class="sr" id="part-4">독서 흐름의 문제와 개선안 / User Persona</h2>
+<img class="plate" src="media/04-personas.webp" width="1920" height="3310" alt="" decoding="async" loading="lazy">
+
+</section>
+<section aria-labelledby="part-5">
+<h2 class="sr" id="part-5">User Journey Map</h2>
+<img class="plate" src="media/05-journey.webp" width="1920" height="1280" alt="" decoding="async" loading="lazy">
+
+</section>
+<section aria-labelledby="part-6">
+<h2 class="sr" id="part-6">Design Concept</h2>
+<img class="plate" src="media/06-design.webp" width="1920" height="2260" alt="" decoding="async" loading="lazy">
+
+</section>
+<section aria-labelledby="part-7">
+<h2 class="sr" id="part-7">Wireframe</h2>
+<img class="plate" src="media/07-wireframe.webp" width="1920" height="1710" alt="" decoding="async" loading="lazy">
+
+</section>
+<section aria-labelledby="part-8">
+<h2 class="sr" id="part-8">Card and Component</h2>
+<img class="plate" src="media/08-components.webp" width="1920" height="1690" alt="" decoding="async" loading="lazy">
+
+</section>
+<section aria-labelledby="part-9">
+<h2 class="sr" id="part-9">Interaction Screen</h2>
+<img class="plate" src="media/09-interaction.webp" width="1920" height="2281" alt="" decoding="async" loading="lazy">
+<div class="phone-motion">
+<video src="media/reading-motion.mp4" aria-label="홈, 피드, 내 서재, 내 책장, 독서 캘린더 화면 전환" preload="none" muted playsinline loop></video>
+<button class="motion-toggle" type="button" aria-label="화면 모션 재생" aria-pressed="false"><span aria-hidden="true">▶</span></button>
+</div>
+</section>
+<section aria-labelledby="part-10">
+<h2 class="sr" id="part-10">Stay Tuned For Vivid Reading · Redefining Digital Library Experience</h2>
+<img class="plate" src="media/10-outro.webp" width="1920" height="1080" alt="" decoding="async" loading="lazy">
+
+</section>
+</main>
+<script>
+const holder=document.querySelector('.phone-motion');
+const clip=holder.querySelector('video');
+const toggle=holder.querySelector('button');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let inView=false, override=null;
+function update(){
+  const shouldPlay=inView&&!document.hidden&&(override??!reduced.matches);
+  if(shouldPlay){clip.play().catch(()=>{});}
+  else{clip.pause();}
+}
+function showState(){
+  const playing=!clip.paused;
+  holder.classList.toggle('is-playing',playing);
+  toggle.setAttribute('aria-label',playing?'화면 모션 일시정지':'화면 모션 재생');
+  toggle.setAttribute('aria-pressed',String(playing));
+  toggle.firstElementChild.textContent=playing?'Ⅱ':'▶';
+}
+clip.addEventListener('playing',showState);
+clip.addEventListener('pause',showState);
+clip.addEventListener('error',showState);
+toggle.addEventListener('click',()=>{override=clip.paused;update();});
+new IntersectionObserver(([e])=>{inView=e.isIntersecting;update();},{threshold:0.4}).observe(holder);
+document.addEventListener('visibilitychange',update);
+reduced.addEventListener('change',()=>{override=null;update();});
+</script>
+</body>
+</html>
