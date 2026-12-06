@@ -2,6 +2,45 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
+<style id="portfolio-reload-top-style">html[data-portfolio-reload-top]{scroll-behavior:auto!important;scroll-snap-type:none!important;overflow-anchor:none!important}</style>
+<script id="portfolio-reload-top">
+(() => {
+  const nav = window.performance?.getEntriesByType?.('navigation')?.[0];
+  if ((nav ? nav.type === 'reload' : window.performance?.navigation?.type === 1) === false) return;
+  const root = document.documentElement;
+  const previous = history.scrollRestoration;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  root.dataset.portfolioReloadTop = '';
+  let active = true;
+  const reset = () => { if (active) window.scrollTo(0, 0); };
+  const stop = () => {
+    if (!active) return;
+    active = false;
+    delete root.dataset.portfolioReloadTop;
+    if ('scrollRestoration' in history) history.scrollRestoration = previous;
+    window.removeEventListener('wheel', stop);
+    window.removeEventListener('touchstart', stop);
+    window.removeEventListener('keydown', key);
+  };
+  const key = e => {
+    if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)) stop();
+  };
+  window.addEventListener('wheel', stop, {passive:true});
+  window.addEventListener('touchstart', stop, {passive:true});
+  window.addEventListener('keydown', key);
+  document.addEventListener('DOMContentLoaded', reset, {once:true});
+  window.addEventListener('pageshow', () => {
+    reset();
+    requestAnimationFrame(() => {
+      reset();
+      requestAnimationFrame(() => { reset(); stop(); });
+    });
+  }, {once:true});
+  reset();
+})();
+</script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="시니어의 경험과 전문성을 오늘날의 직무 언어로 풀어내는 커리어 브랜딩 프로젝트, BRIDGE.">
   <meta name="theme-color" content="#ffffff">
