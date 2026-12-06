@@ -15,6 +15,7 @@
 .wf-side{object-fit:fill;border-radius:9.9502488% / 4.576659%;opacity:1}.wf-front{object-fit:fill;opacity:0}
 .is-current .wf-side{opacity:0}.is-current .wf-front{opacity:1}
 .wf-card:focus-visible{outline:2px solid #feee02;outline-offset:-3px}
+.wf-carousel.is-resetting .wf-card,.wf-carousel.is-resetting .wf-card img{transition:none}
 @media(prefers-reduced-motion:reduce){.wf-card,.wf-card img{transition:none}}
 </style>
 </head>
@@ -130,7 +131,7 @@ reduced.addEventListener('change',()=>{override=null;update();});
 {
 const carousel=document.querySelector('.wf-carousel'),cards=[...carousel.querySelectorAll('button')];
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-let current=0, direction=1, inView=false, timer, pointerStart=null, suppressClick=0;
+let current=0, inView=false, timer, pointerStart=null, suppressClick=0;
 function show(n){
   current=Math.max(0,Math.min(cards.length-1,n));
   cards.forEach((card,i)=>{
@@ -143,20 +144,30 @@ function show(n){
     card.tabIndex=Math.abs(rel)<=2?0:-1;
   });
 }
+function advance(){
+  if(current<cards.length-1){
+    show(current+1);
+    return;
+  }
+  // Reset directly to the first layout without sliding backward across other cards.
+  carousel.classList.add('is-resetting');
+  show(0);
+  void carousel.offsetWidth;
+  carousel.classList.remove('is-resetting');
+}
 function run(first=false){
   clearTimeout(timer);
   if(!inView||document.hidden)return;
   timer=setTimeout(()=>{
-    if(current===0)direction=1;
-    if(current===cards.length-1)direction=-1;
-    show(current+direction);
+    advance();
     run();
   },first?280:reducedMotion.matches?2400:1350);
 }
 function select(n){show(n);run();}
 cards.forEach((card,i)=>card.addEventListener('click',e=>{
   if(e.detail&&performance.now()<suppressClick)return;
-  select(i===current?(current===cards.length-1?current-1:current+1):i);
+  if(i===current){advance();run();}
+  else select(i);
 }));
 carousel.addEventListener('keydown',e=>{
   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
