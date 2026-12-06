@@ -51,13 +51,88 @@ body{margin:0}
 main{width:100%;margin:0 auto}
 .plate{display:block;width:100%;height:auto}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.essay-hero{aspect-ratio:16/9;background:#0b0b0b;object-fit:contain}
+.essay-content{position:relative}
+.essay-glyphs{position:absolute;left:4.166666666666667%;top:23.687002652519894%;width:91.66666666666667%;height:7.493368700265251%}
+.essay-glyph{position:absolute;top:0;width:32.10227272727273%;height:100%;display:block;overflow:hidden;appearance:none;border:0;padding:0;background:#ebebeb;color:#000;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.essay-glyph:focus-visible{outline:2px solid #111;outline-offset:4px;z-index:2}
+.essay-glyph svg{display:block;width:100%;height:100%;overflow:hidden;pointer-events:none}
 </style>
 </head>
 <body>
 <main aria-labelledby="essay-title">
 <h1 id="essay-title" class="sr">Typography Essay: Pretendard</h1>
-<img class="plate" src="media/essay-hero.webp" width="1920" height="1080" alt="" fetchpriority="high">
+<video class="plate essay-hero" src="media/essay-hero-motion.mp4" poster="media/essay-hero.webp" width="1920" height="1080" preload="metadata" muted loop playsinline aria-label="타이포그래피 에세이 표지 모션"></video>
+<div class="essay-content">
 <img class="plate" src="media/essay-body.svg" width="1920" height="7540" alt="프리텐다드의 서체 정보, 활자적 특징, 아홉 가지 굵기, 한글 자형 포스터, 자간과 행간을 비교한 타이포그래피 에세이" loading="lazy" decoding="async">
+<div class="essay-glyphs" id="glyphs" role="group" aria-label="프리텐다드 자형 모양 비교">
+<button class="essay-glyph" type="button" style="left:0%" aria-pressed="false" aria-label="ㅇ 자형 축소 보기"><svg viewBox="0 0 565 565" aria-hidden="true" focusable="false"><path fill="#000" d="M 281.3 -90.55 C 519.155 -90.55 708.531 66.62 708.531 284.24 C 708.531 500.34 519.155 656 281.3 656 C 46.474 656 -144.4162 500.34 -142.9012 284.24 C -144.4162 66.62 46.474 -90.55 281.3 -90.55 Z M 14.6591 284.24 C 13.1441 423.27 132.829 519.99 281.3 519.99 C 432.8 519.99 549.455 423.27 547.94 284.24 C 549.455 145.2 432.8 51.5 281.3 51.5 C 132.829 51.5 13.1441 145.2 14.6591 284.24 Z"/><rect x=".4997" y=".5" width="564.001" height="564.001" fill="none" stroke="#000" stroke-width=".999373"/></svg></button>
+<button class="essay-glyph" type="button" style="left:33.92045454545454%" aria-pressed="false" aria-label="ㅂ 자형 축소 보기"><svg viewBox="0 0 565 565" aria-hidden="true" focusable="false"><path fill="#000" d="M 31.72 -0.61 V 215.13 H 529.94 V -0.61 H 687.49 V 701.95 H -122.998 V -0.61 H 31.72 Z M 31.72 564.28 H 529.94 V 352.8 H 31.72 V 564.28 Z"/><rect x=".4997" y=".5" width="564.001" height="564.001" fill="none" stroke="#000" stroke-width=".999373"/></svg></button>
+<button class="essay-glyph" type="button" style="left:67.84090909090908%" aria-pressed="false" aria-label="ㄹ 자형 축소 보기"><svg viewBox="0 0 565 565" aria-hidden="true" focusable="false"><path fill="#000" d="M 731.44 -105.54 V 347.5 H -1.14 V 530.64 H 753.93 V 672.02 H -168.22 V 209.34 H 564.36 V 32.62 H -171.43 V -105.54 H 731.44 Z"/><rect x=".4997" y=".5" width="564.001" height="564.001" fill="none" stroke="#000" stroke-width=".999373"/></svg></button>
+</div>
+</div>
 </main>
+<script>
+(() => {
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+ const tiles = [...document.querySelectorAll('.essay-glyph')];
+ const outlines = [[["M",281.3,-90.55,"C",519.155,-90.55,708.531,66.62,708.531,284.24,"C",708.531,500.34,519.155,656,281.3,656,"C",46.474,656,-144.4162,500.34,-142.9012,284.24,"C",-144.4162,66.62,46.474,-90.55,281.3,-90.55,"Z","M",14.6591,284.24,"C",13.1441,423.27,132.829,519.99,281.3,519.99,"C",432.8,519.99,549.455,423.27,547.94,284.24,"C",549.455,145.2,432.8,51.5,281.3,51.5,"C",132.829,51.5,13.1441,145.2,14.6591,284.24,"Z"],["M",281.148,72,"C",415.24,72,522,160.632,522,283.352,"C",522,405.221,415.24,493,281.148,493,"C",148.765,493,41.151,405.221,42.005,283.352,"C",41.151,160.632,148.765,72,281.148,72,"Z","M",130.83,283.352,"C",129.976,361.757,197.448,416.3,281.148,416.3,"C",366.557,416.3,432.321,361.757,431.467,283.352,"C",432.321,204.947,366.557,152.109,281.148,152.109,"C",197.448,152.109,129.976,204.947,130.83,283.352,"Z"]],[["M",31.72,-0.61,"V",215.13,"H",529.94,"V",-0.61,"H",687.49,"V",701.95,"H",-122.998,"V",-0.61,"H",31.72,"Z","M",31.72,564.28,"H",529.94,"V",352.8,"H",31.72,"V",564.28,"Z"],["M",133.629,75,"V",202.741,"H",428.69,"V",75,"H",522,"V",491,"H",42,"V",75,"H",133.629,"Z","M",133.629,409.481,"H",428.69,"V",284.261,"H",133.629,"V",409.481,"Z"]],[["M",731.44,-105.54,"V",347.5,"H",-1.14,"V",530.64,"H",753.93,"V",672.02,"H",-168.22,"V",209.34,"H",564.36,"V",32.62,"H",-171.43,"V",-105.54,"H",731.44,"Z"],["M",510.33,81,"V",315.806,"H",130.33,"V",410.727,"H",522,"V",484,"H",43.67,"V",244.198,"H",423.67,"V",152.607,"H",42,"V",81,"H",510.33,"Z"]]];
+ const supportsHover = matchMedia('(any-hover: hover)');
+ tiles.forEach((tile,i) => {
+  const shape = tile.querySelector('path');
+  const [start,end] = outlines[i];
+  let position = 0, hover = false, pinned = false, frame = 0, goal = 0;
+  const draw = (t) => {
+   position = t;
+   const values = t === 0 ? start : t === 1 ? end : start.map((v,k) =>
+     typeof v === 'number' ? +((v + (end[k]-v)*t).toFixed(4)) : v);
+   shape.setAttribute('d',values.join(' '));
+  };
+  const move = () => {
+   const next = hover || pinned ? 1 : 0;
+   if (next === goal && (frame || position === next)) return;
+   goal = next;
+   cancelAnimationFrame(frame);
+   frame = 0;
+   const from = position;
+   if (reduce.matches || from === goal) { draw(goal); return; }
+   const duration = goal === 1 ? 680 : 565;
+   const started = performance.now();
+   const step = (now) => {
+    const t = Math.min(1,Math.max(0,(now-started)/duration));
+    const ease = 1 - Math.pow(1-t,goal === 1 ? 4.15 : 3.5);
+    draw(t===1 ? goal : from+(goal-from)*ease);
+    frame = t < 1 ? requestAnimationFrame(step) : 0;
+   };
+   frame = requestAnimationFrame(step);
+  };
+  tile.addEventListener('pointerenter',e => {if(e.pointerType!=='touch'){hover=true;move();}});
+  const leave=()=>{hover=false;move();};
+  tile.addEventListener('pointerleave',leave);
+  tile.addEventListener('pointercancel',leave);
+  tile.addEventListener('click',e => {
+   if (e.detail > 0 && supportsHover.matches && e.pointerType !== 'touch' && !e.sourceCapabilities?.firesTouchEvents) return;
+   pinned = !pinned;
+   tile.setAttribute('aria-pressed',String(pinned));
+   move();
+  });
+  reduce.addEventListener('change', () => {
+   if (reduce.matches) { cancelAnimationFrame(frame); frame=0; draw(goal); }
+  });
+ });
+ const video = document.querySelector('.essay-hero');
+ let visible = !('IntersectionObserver' in window);
+ const playback = () => {
+  if (visible && !document.hidden && !reduce.matches) video.play().catch(()=>{});
+  else video.pause();
+ };
+ if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+  visible=entry.isIntersecting;playback();
+ },{threshold:.15}).observe(video);
+ document.addEventListener('visibilitychange',playback);
+ reduce.addEventListener('change',playback);
+ playback();
+})();
+</script>
 </body>
 </html>
