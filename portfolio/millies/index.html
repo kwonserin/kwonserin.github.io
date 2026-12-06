@@ -6,7 +6,17 @@
 <meta name="theme-color" content="#feee02">
 <meta name="description" content="밀리의 서재에서 읽을 책을 탐색하고 고르는 흐름을 재설계한 권세린의 UX/UI 리디자인 프로젝트입니다.">
 <title>Millie’s Library — 권세린</title>
-<style>:root{color-scheme:dark;background:#101010}*{box-sizing:border-box}body{margin:0}main{width:100%;margin:0 auto}section{position:relative;margin:0}.plate{display:block;width:100%;height:auto}.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.phone-motion{position:absolute;inset:auto;left:33.6932292%;top:24.6861026%;width:32.7489583%;height:59.7045156%;overflow:hidden;border-radius:17% / 7.5%;box-shadow:none}.phone-motion iframe{display:block;width:100%;height:100%;border:0;background:#151515}.prototype-open{position:absolute;top:88%;left:50%;transform:translateX(-50%);display:flex;min-height:36px;align-items:center;gap:.45em;padding:6px 12px;color:#f4f4f4;background:#181818;border:1px solid #444;border-radius:999px;text-decoration:none;white-space:nowrap;font:500 clamp(12px,1vw,16px)/1.2 system-ui,sans-serif}.prototype-open:hover{background:#252525}.prototype-open:focus-visible,.phone-motion iframe:focus-visible{outline:2px solid #feee02;outline-offset:2px}@media(max-width:480px){.prototype-open{top:87%;min-height:32px;padding:4px 10px}}</style>
+<style>:root{color-scheme:dark;background:#101010}*{box-sizing:border-box}body{margin:0}main{width:100%;margin:0 auto}section{position:relative;margin:0}.plate{display:block;width:100%;height:auto}.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.phone-motion{position:absolute;inset:auto;left:33.6932292%;top:24.6861026%;width:32.7489583%;height:59.7045156%;overflow:hidden;border-radius:17% / 7.5%;box-shadow:none}.phone-motion video{position:absolute;display:block;max-width:none;width:454.9763033%;height:118.1619256%;left:-177.4881517%;top:-9.4091904%;visibility:hidden;pointer-events:none}.phone-motion.is-playing video{visibility:visible}.motion-toggle{position:absolute;z-index:1;right:10px;bottom:10px;min-width:32px;min-height:32px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.85);color:#fff;cursor:pointer;font:700 14px/1 system-ui;opacity:0}.phone-motion:hover .motion-toggle,.motion-toggle:focus-visible{opacity:1}.motion-toggle:focus-visible{outline:2px solid #fff;outline-offset:2px}@media(hover:none){.motion-toggle{opacity:1;right:4px;bottom:4px;min-width:28px;min-height:28px;font-size:12px}}
+.wf-carousel{position:absolute;inset:25.1461988% 0 auto;height:60%;overflow:hidden;background:#101010;touch-action:pan-y;isolation:isolate}
+.wf-stage{position:absolute;inset:.97465887% 0 auto;width:100%;height:96.8810916%}
+.wf-card{position:absolute;left:var(--x);top:6.0362173%;width:20.9375%;height:87.9275654%;padding:0;border:0;background:transparent;border-radius:10%;appearance:none;opacity:.6;cursor:pointer;transition:left .72s cubic-bezier(.22,.72,.21,1),top .72s cubic-bezier(.22,.72,.21,1),width .72s cubic-bezier(.22,.72,.21,1),height .72s cubic-bezier(.22,.72,.21,1),opacity .58s ease;-webkit-tap-highlight-color:transparent}
+.wf-card.is-current{top:0;width:25%;height:100%;opacity:1;z-index:2}
+.wf-card img{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .35s ease;user-select:none}
+.wf-side{object-fit:fill;border-radius:9.9502488% / 4.576659%;opacity:1}.wf-front{object-fit:fill;opacity:0}
+.is-current .wf-side{opacity:0}.is-current .wf-front{opacity:1}
+.wf-card:focus-visible{outline:2px solid #feee02;outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){.wf-card,.wf-card img{transition:none}}
+</style>
 </head>
 <body>
 <main aria-labelledby="project-title">
@@ -44,6 +54,31 @@
 <section aria-labelledby="part-7">
 <h2 class="sr" id="part-7">Wireframe</h2>
 <img class="plate" src="media/07-wireframe.webp" width="1920" height="1710" alt="" decoding="async" loading="lazy">
+<div class="wf-carousel" role="group" aria-roledescription="캐러셀" aria-label="밀리의 서재 와이어프레임 화면" aria-describedby="wf-guide">
+<div class="wf-stage">
+<button type="button" class="wf-card is-current" aria-label="홈 화면" aria-current="true" style="--x:37.5000000%">
+<img class="wf-side" src="media/wireframe-1-side.webp" alt="" loading="lazy" decoding="async" draggable="false" width="402" height="874">
+<img class="wf-front" src="media/wireframe-1-center.webp" alt="" loading="lazy" decoding="async" draggable="false" width="480" height="994">
+</button>
+<button type="button" class="wf-card" aria-label="피드 화면" style="--x:64.5833333%">
+<img class="wf-side" src="media/wireframe-2-side.webp" alt="" loading="lazy" decoding="async" draggable="false" width="402" height="874">
+<img class="wf-front" src="media/wireframe-2-center.webp" alt="" loading="lazy" decoding="async" draggable="false" width="480" height="994">
+</button>
+<button type="button" class="wf-card" aria-label="내 서재 화면" style="--x:87.6041667%">
+<img class="wf-side" src="media/wireframe-3-side.webp" alt="" loading="lazy" decoding="async" draggable="false" width="402" height="874">
+<img class="wf-front" src="media/wireframe-3-center.webp" alt="" loading="lazy" decoding="async" draggable="false" width="480" height="994">
+</button>
+<button type="button" class="wf-card" aria-label="내 책장 화면" tabindex="-1" style="--x:110.6250000%">
+<img class="wf-side" src="media/wireframe-4-side.webp" alt="" loading="lazy" decoding="async" draggable="false" width="402" height="874">
+<img class="wf-front" src="media/wireframe-4-center.webp" alt="" loading="lazy" decoding="async" draggable="false" width="480" height="994">
+</button>
+<button type="button" class="wf-card" aria-label="독서 캘린더 화면" tabindex="-1" style="--x:133.6458333%">
+<img class="wf-side" src="media/wireframe-5-side.webp" alt="" loading="lazy" decoding="async" draggable="false" width="402" height="874">
+<img class="wf-front" src="media/wireframe-5-center.webp" alt="" loading="lazy" decoding="async" draggable="false" width="480" height="994">
+</button>
+</div>
+<span id="wf-guide" class="sr">옆 화면을 클릭하거나 좌우 화살표 키를 눌러 화면을 전환할 수 있습니다.</span>
+</div>
 
 </section>
 <section aria-labelledby="part-8">
@@ -55,9 +90,9 @@
 <h2 class="sr" id="part-9">Interaction Screen</h2>
 <img class="plate" src="media/09-interaction.webp" width="1920" height="2281" alt="" decoding="async" loading="lazy">
 <div class="phone-motion">
-<iframe src="https://embed.figma.com/proto/iODliglZr6h8V8WOUNQYJz/UXUI?node-id=1-7324&amp;starting-point-node-id=1%3A7324&amp;page-id=0%3A1&amp;scaling=contain&amp;content-scaling=fixed&amp;embed-host=kwonserin-portfolio&amp;device-frame=false&amp;hide-ui=1&amp;show-proto-sidebar=false" title="밀리의 서재 Figma 프로토타입" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<video src="media/reading-motion.mp4" aria-label="홈, 피드, 내 서재, 내 책장, 독서 캘린더 화면 전환" preload="none" muted playsinline loop></video>
+<button class="motion-toggle" type="button" aria-label="화면 모션 재생" aria-pressed="false"><span aria-hidden="true">▶</span></button>
 </div>
-<a class="prototype-open" href="https://www.figma.com/proto/iODliglZr6h8V8WOUNQYJz/UXUI?node-id=1-7324&amp;starting-point-node-id=1%3A7324&amp;page-id=0%3A1&amp;scaling=contain&amp;content-scaling=fixed" target="_blank" rel="noopener noreferrer">프로토타입 크게 열기 <span aria-hidden="true">↗</span></a>
 </section>
 <section aria-labelledby="part-10">
 <h2 class="sr" id="part-10">Stay Tuned For Vivid Reading · Redefining Digital Library Experience</h2>
@@ -65,6 +100,84 @@
 
 </section>
 </main>
+<script>
+const holder=document.querySelector('.phone-motion');
+const clip=holder.querySelector('video');
+const toggle=holder.querySelector('button');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let inView=false, override=null;
+function update(){
+  const shouldPlay=inView&&!document.hidden&&(override??!reduced.matches);
+  if(shouldPlay){clip.play().catch(()=>{});}
+  else{clip.pause();}
+}
+function showState(){
+  const playing=!clip.paused;
+  holder.classList.toggle('is-playing',playing);
+  toggle.setAttribute('aria-label',playing?'화면 모션 일시정지':'화면 모션 재생');
+  toggle.setAttribute('aria-pressed',String(playing));
+  toggle.firstElementChild.textContent=playing?'Ⅱ':'▶';
+}
+clip.addEventListener('playing',showState);
+clip.addEventListener('pause',showState);
+clip.addEventListener('error',showState);
+toggle.addEventListener('click',()=>{override=clip.paused;update();});
+new IntersectionObserver(([e])=>{inView=e.isIntersecting;update();},{threshold:0.4}).observe(holder);
+document.addEventListener('visibilitychange',update);
+reduced.addEventListener('change',()=>{override=null;update();});
 
+{
+const carousel=document.querySelector('.wf-carousel'),cards=[...carousel.querySelectorAll('button')];
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let current=0, direction=1, inView=false, manual=false, timer, pointerStart=null, suppressClick=0;
+function show(n){
+  current=Math.max(0,Math.min(cards.length-1,n));
+  cards.forEach((card,i)=>{
+    const rel=i-current;
+    const x=rel===0?720:rel<0?720+442*rel:720+78+442*rel;
+    card.style.setProperty('--x',`${x/19.2}%`);
+    card.classList.toggle('is-current',rel===0);
+    if(rel===0) card.setAttribute('aria-current','true');
+    else card.removeAttribute('aria-current');
+    card.tabIndex=Math.abs(rel)<=2?0:-1;
+  });
+}
+function run(){
+  clearTimeout(timer);
+  if(!inView||manual||document.hidden||reducedMotion.matches||carousel.contains(document.activeElement))return;
+  timer=setTimeout(()=>{
+    if(current===0)direction=1;
+    if(current===cards.length-1)direction=-1;
+    show(current+direction);run();
+  },2500);
+}
+function select(n){manual=true;clearTimeout(timer);show(n);}
+cards.forEach((card,i)=>card.addEventListener('click',e=>{
+  if(e.detail&&performance.now()<suppressClick)return;
+  select(i===current?(current===cards.length-1?current-1:current+1):i);
+}));
+carousel.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  select(e.key==='Home'?0:e.key==='End'?cards.length-1:current+(e.key==='ArrowLeft'?-1:1));
+  cards[current].focus({preventScroll:true});
+});
+carousel.addEventListener('pointerdown',e=>{pointerStart=e.isPrimary&&e.button===0?[e.clientX,e.clientY]:null;});
+carousel.addEventListener('pointercancel',()=>{pointerStart=null;});
+carousel.addEventListener('pointerup',e=>{
+  if(!pointerStart)return;
+  const dx=e.clientX-pointerStart[0],dy=e.clientY-pointerStart[1];pointerStart=null;
+  if(Math.abs(dx)<30||Math.abs(dx)<Math.abs(dy)*1.2)return;
+  suppressClick=performance.now()+500;
+  select(current+(dx<0?1:-1));
+});
+carousel.addEventListener('focusin',run);
+carousel.addEventListener('focusout',()=>queueMicrotask(run));
+new IntersectionObserver(([entry])=>{inView=entry.intersectionRatio>=.56;run();},{threshold:[0,.56]}).observe(carousel);
+document.addEventListener('visibilitychange',run);
+reducedMotion.addEventListener('change',run);
+show(0);
+}
+</script>
 </body>
 </html>
