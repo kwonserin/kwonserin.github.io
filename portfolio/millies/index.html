@@ -17,6 +17,21 @@
 .wf-card:focus-visible{outline:2px solid #feee02;outline-offset:-3px}
 .wf-carousel.is-resetting .wf-card,.wf-carousel.is-resetting .wf-card img{transition:none}
 @media(prefers-reduced-motion:reduce){.wf-card,.wf-card img{transition:none}}
+
+/* These windows isolate the phones in the original full-width design plate. */
+.ps-problem-start,.ps-gallery,.ps-phone,.ps-mask{position:absolute;display:block}
+.ps-problem-start{inset:46% 0 0}
+.ps-gallery{top:0;left:0;width:100%;height:30.75528701%;overflow:hidden}
+.ps-phone,.ps-mask{top:4.12573674%;height:94.89194499%;left:var(--px);width:var(--pw);pointer-events:none}
+.ps-phone{display:none;overflow:hidden;transition:transform .68s cubic-bezier(.22,.72,.21,1)}
+.ps-mask{display:none;background:#101010}
+.ps-phone img{position:absolute;max-width:none;width:var(--source-w);height:auto;left:var(--source-x);top:-4.34782609%}
+.ps-phone--2::after{content:"";position:absolute;inset:0 0 0 auto;width:20%;background:linear-gradient(90deg,transparent,#101010);opacity:0;transition:opacity .42s ease}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .ps-phone,.ps-mask{display:block}
+  .ps-scope:has(.ps-problem-start:hover,.ps-gallery:hover) .ps-phone{transform:translateX(var(--shift))}
+  .ps-scope:has(.ps-problem-start:hover,.ps-gallery:hover) .ps-phone--2::after{opacity:1}
+}
 </style>
 </head>
 <body>
@@ -32,16 +47,25 @@
 <img class="plate" src="media/02-overview.webp" width="1920" height="728" alt="" decoding="async" loading="lazy">
 
 </section>
+<div class="ps-scope">
 <section aria-labelledby="part-3">
 <h2 class="sr" id="part-3">User Voice / Problem & Solution</h2>
 <img class="plate" src="media/03-research.webp" width="1920" height="2802" alt="" decoding="async" loading="lazy">
+<span class="ps-problem-start" aria-hidden="true"></span>
 
 </section>
 <section aria-labelledby="part-4">
 <h2 class="sr" id="part-4">독서 흐름의 문제와 개선안 / User Persona</h2>
 <img class="plate" src="media/04-personas.webp" width="1920" height="3310" alt="" decoding="async" loading="lazy">
+<div class="ps-gallery" id="problem-phones" aria-hidden="true">
+<span class="ps-mask" style="--px:9.79166667%;--pw:25.00000000%"></span>
+<span class="ps-mask" style="--px:79.06250000%;--pw:20.93750000%"></span>
+<span class="ps-phone ps-phone--1" style="--px:9.79166667%;--pw:25.00000000%;--source-w:400.00000000%;--source-x:-39.16666667%;--shift:-22.50000000%"><img src="media/04-personas.webp" alt="" decoding="async" loading="lazy" width="1920" height="3310"></span>
+<span class="ps-phone ps-phone--2" style="--px:79.06250000%;--pw:20.93750000%;--source-w:477.61194030%;--source-x:-377.61194030%;--shift:-26.86567164%"><img src="media/04-personas.webp" alt="" decoding="async" loading="lazy" width="1920" height="3310"></span>
+</div>
 
 </section>
+</div>
 <section aria-labelledby="part-5">
 <h2 class="sr" id="part-5">User Journey Map</h2>
 <img class="plate" src="media/05-journey.webp" width="1920" height="1280" alt="" decoding="async" loading="lazy">
