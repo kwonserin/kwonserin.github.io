@@ -18,20 +18,15 @@
 .wf-carousel.is-resetting .wf-card,.wf-carousel.is-resetting .wf-card img{transition:none}
 @media(prefers-reduced-motion:reduce){.wf-card,.wf-card img{transition:none}}
 
-/* These windows isolate the phones in the original full-width design plate. */
-.ps-problem-start,.ps-gallery,.ps-phone,.ps-mask{position:absolute;display:block}
+
+.ps-problem-start,.ps-gallery{position:absolute;display:block}
 .ps-problem-start{inset:46% 0 0}
-.ps-gallery{top:0;left:0;width:100%;height:30.75528701%;overflow:hidden}
-.ps-phone,.ps-mask{top:4.12573674%;height:94.89194499%;left:var(--px);width:var(--pw);pointer-events:none}
-.ps-phone{display:none;overflow:hidden;transition:transform .68s cubic-bezier(.22,.72,.21,1)}
-.ps-mask{display:none;background:#101010}
-.ps-phone img{position:absolute;max-width:none;width:var(--source-w);height:auto;left:var(--source-x);top:-4.34782609%}
-.ps-phone--2::after{content:"";position:absolute;inset:0 0 0 auto;width:20%;background:linear-gradient(90deg,transparent,#101010);opacity:0;transition:opacity .42s ease}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .ps-phone,.ps-mask{display:block}
-  .ps-scope:has(.ps-problem-start:hover,.ps-gallery:hover) .ps-phone{transform:translateX(var(--shift))}
-  .ps-scope:has(.ps-problem-start:hover,.ps-gallery:hover) .ps-phone--2::after{opacity:1}
-}
+.ps-gallery{top:0;left:0;width:100%;height:30.7552870091%;overflow:hidden;background:#101010;touch-action:pan-y}
+.ps-gallery:focus-visible{outline:2px solid #feee02;outline-offset:-3px}
+.ps-track{position:absolute;top:5.1080550098%;left:10.4166666667%;width:100%;height:92.2396856582%;display:flex;gap:18.0208333333%;transform:translateX(var(--step,0%));transition:transform .62s cubic-bezier(.22,.72,.21,1)}
+.ps-track.is-jump{transition:none}
+.ps-frame{flex:0 0 51.40625%;width:51.40625%;height:auto;align-self:flex-start;display:block;user-select:none;-webkit-user-drag:none}
+@media(prefers-reduced-motion:reduce){.ps-track{transition:none}}
 </style>
 </head>
 <body>
@@ -57,11 +52,16 @@
 <section aria-labelledby="part-4">
 <h2 class="sr" id="part-4">독서 흐름의 문제와 개선안 / User Persona</h2>
 <img class="plate" src="media/04-personas.webp" width="1920" height="3310" alt="" decoding="async" loading="lazy">
-<div class="ps-gallery" id="problem-phones" aria-hidden="true">
-<span class="ps-mask" style="--px:9.79166667%;--pw:25.00000000%"></span>
-<span class="ps-mask" style="--px:79.06250000%;--pw:20.93750000%"></span>
-<span class="ps-phone ps-phone--1" style="--px:9.79166667%;--pw:25.00000000%;--source-w:400.00000000%;--source-x:-39.16666667%;--shift:-22.50000000%"><img src="media/04-personas.webp" alt="" decoding="async" loading="lazy" width="1920" height="3310"></span>
-<span class="ps-phone ps-phone--2" style="--px:79.06250000%;--pw:20.93750000%;--source-w:477.61194030%;--source-x:-377.61194030%;--shift:-26.86567164%"><img src="media/04-personas.webp" alt="" decoding="async" loading="lazy" width="1920" height="3310"></span>
+<div class="ps-gallery" id="problem-phones" tabindex="0" role="group" aria-roledescription="슬라이드" aria-label="Problem &amp; Solution 화면 4개" aria-describedby="ps-help">
+<span id="ps-help" class="sr">마우스를 올리면 자동으로 슬라이드됩니다. 좌우 화살표 키로 이동할 수도 있습니다.</span>
+<div class="ps-track">
+<img class="ps-frame" src="media/ps-frame-1.webp" width="987" height="939" alt="01 투데이 · 23개 섹션 속에서 흐려지는 우선순위" draggable="false" decoding="async" loading="lazy">
+<img class="ps-frame" src="media/ps-frame-2.webp" width="987" height="939" alt="02 피드 · 콘텐츠 구분이 어려운 획일적인 카드" draggable="false" decoding="async" loading="lazy">
+<img class="ps-frame" src="media/ps-frame-3.webp" width="987" height="939" alt="03 내 책장 · 독서 상태와 기록" draggable="false" decoding="async" loading="lazy">
+<img class="ps-frame" src="media/ps-frame-4.webp" width="987" height="939" alt="04 내 서재 · 독서 캘린더" draggable="false" decoding="async" loading="lazy">
+<img class="ps-frame" src="media/ps-frame-1.webp" width="987" height="939" alt="" aria-hidden="true" draggable="false" decoding="async" loading="lazy">
+<img class="ps-frame" src="media/ps-frame-2.webp" width="987" height="939" alt="" aria-hidden="true" draggable="false" decoding="async" loading="lazy">
+</div>
 </div>
 
 </section>
@@ -216,6 +216,75 @@ new IntersectionObserver(([entry])=>{
 },{threshold:[0,.015]}).observe(carousel);
 document.addEventListener('visibilitychange',()=>run(!document.hidden));
 reducedMotion.addEventListener('change',()=>run());
+show(0);
+}
+</script>
+<script>
+{
+const scope=document.querySelector('.ps-scope'),gallery=scope.querySelector('.ps-gallery'),track=gallery.querySelector('.ps-track');
+const motion=matchMedia('(prefers-reduced-motion: reduce)'),hoverable=matchMedia('(hover:hover) and (pointer:fine)');
+const slides=[...track.querySelectorAll('img:not([aria-hidden])')];
+const step=1333/1920*100, total=slides.length;
+let position=0, active=false, timer, settleTimer, pointerStart=null;
+function jump(n){
+  track.classList.add('is-jump');
+  show(n);
+  void track.offsetWidth;
+  track.classList.remove('is-jump');
+}
+function show(n){
+  position=n;
+  track.style.setProperty('--step',`${-n*step}%`);
+  const selected=(n+total)%total;
+  slides.forEach((slide,i)=>{if(i===selected)slide.setAttribute('aria-current','true');else slide.removeAttribute('aria-current');});
+}
+function settle(){
+  clearTimeout(settleTimer);
+  if(position===total)jump(0);
+}
+function forward(){
+  settle();
+  if(motion.matches&&position===total-1){jump(0);return;}
+  show(position+1);
+  if(position===total)settleTimer=setTimeout(settle,660);
+}
+function run(delay=2150){
+  clearTimeout(timer);
+  if(!active||document.hidden||motion.matches||!hoverable.matches)return;
+  timer=setTimeout(()=>{forward();run();},delay);
+}
+function setHover(){
+  const hovering=!!scope.querySelector('.ps-problem-start:hover,.ps-gallery:hover');
+  if(hovering===active)return;
+  active=hovering;
+  run(active?320:2150);
+}
+for(const target of [scope.querySelector('.ps-problem-start'),gallery]){
+  target.addEventListener('pointerenter',setHover);
+  target.addEventListener('pointerleave',setHover);
+}
+function moveBy(n){
+  settle();
+  if(n>0)forward();
+  else if(position>0)show(position-1);
+  else jump(total-1);
+  run();
+}
+gallery.addEventListener('keydown',event=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+  event.preventDefault();
+  if(event.key==='Home'||event.key==='End'){settle();jump(event.key==='Home'?0:total-1);run();}
+  else moveBy(event.key==='ArrowRight'?1:-1);
+});
+gallery.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse')pointerStart=[event.clientX,event.clientY];});
+gallery.addEventListener('pointercancel',()=>{pointerStart=null;});
+gallery.addEventListener('pointerup',event=>{
+  if(!pointerStart)return;
+  const dx=event.clientX-pointerStart[0],dy=event.clientY-pointerStart[1];pointerStart=null;
+  if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.25)moveBy(dx<0?1:-1);
+});
+document.addEventListener('visibilitychange',()=>run());
+motion.addEventListener('change',()=>run());
 show(0);
 }
 </script>
