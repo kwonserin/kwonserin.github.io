@@ -20,16 +20,17 @@
 
 
 .ps-problem-start{position:absolute;display:block;inset:46% 0 0}
-.ps-gallery{position:relative;width:100%;aspect-ratio:1920/1018;overflow:hidden;background:#101010;touch-action:pan-y}
+.ps-gallery{position:relative;width:100%;aspect-ratio:1920/1018;overflow-x:auto;overflow-y:hidden;background:#101010;scrollbar-width:none}
+.ps-gallery::-webkit-scrollbar{display:none}
 .ps-gallery:focus-visible{outline:2px solid #feee02;outline-offset:-3px}
-.ps-track{position:absolute;inset:0;display:flex;transform:translateX(var(--step,0%));transition:transform .62s cubic-bezier(.22,.72,.21,1)}
-.ps-track.is-jump{transition:none}
-.ps-slide{flex:0 0 100%;min-width:0;height:100%;display:flex;align-items:center;justify-content:center}
-.ps-frame{width:51.40625%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
+.ps-track{height:100%;width:100%;display:flex;align-items:center;flex-wrap:nowrap}
+.ps-track::before{content:"";flex:0 0 38.65%}
+.ps-track::after{content:"";flex:0 0 37.5%;align-self:stretch}
+.ps-slide{flex:0 0 49.4%;min-width:0}
+.ps-slide+.ps-slide{margin-left:18.02%}
+.ps-frame{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
 .ps-personas{overflow:hidden}
 .ps-personas>.plate{margin-top:-53.0208333333%}
-@media(max-width:800px){.ps-gallery{aspect-ratio:100/92}.ps-frame{width:88%}}
-@media(prefers-reduced-motion:reduce){.ps-track{transition:none}}
 </style>
 </head>
 <body>
@@ -55,14 +56,14 @@
 <section aria-labelledby="part-4">
 <h2 class="sr" id="part-4">독서 흐름의 문제와 개선안 / User Persona</h2>
 
-<div class="ps-gallery" id="problem-phones" tabindex="0" role="group" aria-roledescription="슬라이드" aria-label="Problem &amp; Solution 화면 4개" aria-describedby="ps-help">
-<span id="ps-help" class="sr">마우스를 올리면 자동으로 슬라이드됩니다. 좌우 화살표 키로 이동할 수도 있습니다.</span>
+<div class="ps-gallery" id="problem-phones" tabindex="0" role="group" aria-label="Problem &amp; Solution 화면 4개" aria-describedby="ps-help">
+<span id="ps-help" class="sr">마우스를 올리면 네 프레임이 왼쪽으로 이동합니다. 가로로 스크롤해서 직접 볼 수도 있습니다.</span>
 <div class="ps-track">
 <div class="ps-slide"><img class="ps-frame" src="media/ps-full-1.webp" width="987" height="939" alt="01 투데이 · 23개 섹션 속에서 흐려지는 우선순위" draggable="false" decoding="async" loading="eager" fetchpriority="low"></div>
 <div class="ps-slide"><img class="ps-frame" src="media/ps-full-2.webp" width="987" height="939" alt="02 피드 · 콘텐츠 구분이 어려운 획일적인 카드" draggable="false" decoding="async" loading="eager" fetchpriority="low"></div>
 <div class="ps-slide"><img class="ps-frame" src="media/ps-full-3.webp" width="987" height="939" alt="03 내 책장 · 독서 상태와 기록" draggable="false" decoding="async" loading="eager" fetchpriority="low"></div>
 <div class="ps-slide"><img class="ps-frame" src="media/ps-full-4.webp" width="987" height="939" alt="04 내 서재 · 독서 캘린더" draggable="false" decoding="async" loading="eager" fetchpriority="low"></div>
-<div class="ps-slide"><img class="ps-frame" src="media/ps-full-1.webp" width="987" height="939" alt="" aria-hidden="true" draggable="false" decoding="async" loading="eager" fetchpriority="low"></div>
+
 
 </div>
 </div>
@@ -226,71 +227,39 @@ show(0);
 </script>
 <script>
 {
-const scope=document.querySelector('.ps-scope'),gallery=scope.querySelector('.ps-gallery'),track=gallery.querySelector('.ps-track');
-const motion=matchMedia('(prefers-reduced-motion: reduce)'),hoverable=matchMedia('(hover:hover) and (pointer:fine)');
-const slides=[...track.querySelectorAll('img:not([aria-hidden])')];
-const step=100, total=slides.length;
-let position=0, active=false, timer, settleTimer, pointerStart=null;
-function jump(n){
-  track.classList.add('is-jump');
-  show(n);
-  void track.offsetWidth;
-  track.classList.remove('is-jump');
+const scope=document.querySelector('.ps-scope'),gallery=scope.querySelector('.ps-gallery');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),mouse=matchMedia('(hover:hover) and (pointer:fine)');
+let hover=false,request=0,last=0,offset=0;
+const limit=()=>gallery.scrollWidth-gallery.clientWidth;
+function stop(){if(request)cancelAnimationFrame(request);request=0;last=0;}
+function tick(now){
+  request=0;
+  if(!hover||reduce.matches||!mouse.matches||document.hidden)return;
+  if(last)offset=Math.min(limit(),offset+Math.min(now-last,45)*gallery.clientWidth*.00027);
+  last=now;
+  gallery.scrollLeft=offset;
+  if(offset<limit())request=requestAnimationFrame(tick);
 }
-function show(n){
-  position=n;
-  track.style.setProperty('--step',`${-n*step}%`);
-  const selected=(n+total)%total;
-  slides.forEach((slide,i)=>{if(i===selected)slide.setAttribute('aria-current','true');else slide.removeAttribute('aria-current');});
+function start(replay){
+  stop();
+  if(!hover||reduce.matches||!mouse.matches||document.hidden)return;
+  if(replay&&gallery.scrollLeft>=limit()-1)gallery.scrollLeft=0;
+  offset=gallery.scrollLeft;
+  request=requestAnimationFrame(tick);
 }
-function settle(){
-  clearTimeout(settleTimer);
-  if(position===total)jump(0);
+function pointerChanged(){
+  const over=!!scope.querySelector('.ps-problem-start:hover,.ps-gallery:hover');
+  if(over===hover)return;
+  hover=over;
+  if(hover)start(true);else stop();
 }
-function forward(){
-  settle();
-  if(motion.matches&&position===total-1){jump(0);return;}
-  show(position+1);
-  if(position===total)settleTimer=setTimeout(settle,660);
+for(const element of [scope.querySelector('.ps-problem-start'),gallery]){
+  element.addEventListener('pointerenter',pointerChanged);
+  element.addEventListener('pointerleave',pointerChanged);
 }
-function run(delay=2150){
-  clearTimeout(timer);
-  if(!active||document.hidden||motion.matches||!hoverable.matches)return;
-  timer=setTimeout(()=>{forward();run();},delay);
-}
-function setHover(){
-  const hovering=!!scope.querySelector('.ps-problem-start:hover,.ps-gallery:hover');
-  if(hovering===active)return;
-  active=hovering;
-  run(active?320:2150);
-}
-for(const target of [scope.querySelector('.ps-problem-start'),gallery]){
-  target.addEventListener('pointerenter',setHover);
-  target.addEventListener('pointerleave',setHover);
-}
-function moveBy(n){
-  settle();
-  if(n>0)forward();
-  else if(position>0)show(position-1);
-  else jump(total-1);
-  run();
-}
-gallery.addEventListener('keydown',event=>{
-  if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
-  event.preventDefault();
-  if(event.key==='Home'||event.key==='End'){settle();jump(event.key==='Home'?0:total-1);run();}
-  else moveBy(event.key==='ArrowRight'?1:-1);
-});
-gallery.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse')pointerStart=[event.clientX,event.clientY];});
-gallery.addEventListener('pointercancel',()=>{pointerStart=null;});
-gallery.addEventListener('pointerup',event=>{
-  if(!pointerStart)return;
-  const dx=event.clientX-pointerStart[0],dy=event.clientY-pointerStart[1];pointerStart=null;
-  if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.25)moveBy(dx<0?1:-1);
-});
-document.addEventListener('visibilitychange',()=>run());
-motion.addEventListener('change',()=>run());
-show(0);
+document.addEventListener('visibilitychange',()=>start(false));
+reduce.addEventListener('change',()=>start(false));
+mouse.addEventListener('change',()=>start(false));
 }
 </script>
 </body>
