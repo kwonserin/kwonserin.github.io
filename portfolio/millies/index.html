@@ -28,7 +28,7 @@
 .ps-track::after{content:"";flex:0 0 37.5%;align-self:stretch}
 .ps-slide{flex:0 0 49.4%;min-width:0}
 .ps-slide+.ps-slide{margin-left:calc(69.4270833333% - 49.4%)}
-.ps-frame{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
+.ps-frame{width:var(--ps-frame-width,100%);height:auto;display:block;user-select:none;-webkit-user-drag:none}
 .ps-personas{overflow:hidden}
 .ps-personas>.plate{margin-top:-53.0208333333%}
 
@@ -112,12 +112,12 @@
 <h2 class="sr" id="part-4">독서 흐름의 문제와 개선안 / User Persona</h2>
 
 <div class="ps-gallery" id="problem-phones" tabindex="0" role="group" aria-label="Problem &amp; Solution 화면 4개" aria-describedby="ps-help">
-<span id="ps-help" class="sr">마우스를 올리면 네 프레임이 왼쪽으로 이동합니다. 가로로 스크롤해서 직접 볼 수도 있습니다.</span>
+<span id="ps-help" class="sr">마우스를 올리면 네 프레임이 왼쪽으로 이동하고 마지막 프레임 뒤 첫 화면부터 반복됩니다. 가로로 스크롤해서 직접 볼 수도 있습니다.</span>
 <div class="ps-track">
 <div class="ps-slide"><img class="ps-frame" src="media/ps-full-1.webp" width="987" height="939" alt="01 투데이 · 23개 섹션 속에서 흐려지는 우선순위" draggable="false" decoding="async" loading="eager" fetchpriority="low"></div>
-<div class="ps-slide"><img class="ps-frame" src="media/ps-full-2.webp" width="987" height="939" alt="02 피드 · 콘텐츠 구분이 어려운 획일적인 카드" draggable="false" decoding="async" loading="eager" fetchpriority="low"></div>
-<div class="ps-slide"><img class="ps-frame" src="media/ps-full-3.webp" width="987" height="939" alt="03 내 책장 · 독서 상태와 기록" draggable="false" decoding="async" loading="eager" fetchpriority="low"></div>
-<div class="ps-slide"><img class="ps-frame" src="media/ps-full-4.webp" width="987" height="939" alt="04 내 서재 · 독서 캘린더" draggable="false" decoding="async" loading="eager" fetchpriority="low"></div>
+<div class="ps-slide"><img class="ps-frame" src="media/ps-corrected-2.webp" width="1012" height="939" style="--ps-frame-width:102.53292806484295%" alt="02 피드 · 콘텐츠의 차이가 드러나지 않는 획일적인 카드 구성" draggable="false" decoding="async" loading="eager" fetchpriority="low"></div>
+<div class="ps-slide"><img class="ps-frame" src="media/ps-corrected-3.webp" width="1047" height="939" style="--ps-frame-width:106.07902735562308%" alt="03 내 책장 · 단순한 목록으로는 드러나지 않는 나만의 독서 경험" draggable="false" decoding="async" loading="eager" fetchpriority="low"></div>
+<div class="ps-slide"><img class="ps-frame" src="media/ps-corrected-4.webp" width="987" height="939" style="--ps-frame-width:100%" alt="04 내 서재 · 도서 요소가 배제되어 시각적 몰입도 부족" draggable="false" decoding="async" loading="eager" fetchpriority="low"></div>
 
 
 </div>
@@ -364,16 +364,23 @@ show(0);
 {
 const scope=document.querySelector('.ps-scope'),gallery=scope.querySelector('.ps-gallery');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),mouse=matchMedia('(hover:hover) and (pointer:fine)');
-let hover=false,request=0,last=0,offset=0;
-const limit=()=>gallery.scrollWidth-gallery.clientWidth;
-function stop(){if(request)cancelAnimationFrame(request);request=0;last=0;}
+let hover=false,request=0,last=0,offset=0,endAt=0;
+const limit=()=>Math.max(0,gallery.scrollWidth-gallery.clientWidth);
+function stop(){if(request)cancelAnimationFrame(request);request=0;last=0;endAt=0;}
 function tick(now){
   request=0;
   if(!hover||reduce.matches||!mouse.matches||document.hidden)return;
-  if(last)offset=Math.min(limit(),offset+Math.min(now-last,45)*gallery.clientWidth*.00027);
+  const max=limit();
+  if(!max)return;
+  if(offset>=max-1){
+     if(!endAt)endAt=now;
+     if(now-endAt>=420){offset=0;endAt=0;}
+  }else if(last){
+     offset=Math.min(max,offset+Math.min(now-last,45)*gallery.clientWidth*.00023);
+  }
   last=now;
   gallery.scrollLeft=offset;
-  if(offset<limit())request=requestAnimationFrame(tick);
+  request=requestAnimationFrame(tick);
 }
 function start(replay){
   stop();
