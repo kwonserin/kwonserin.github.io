@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#feee02">
 <meta name="description" content="밀리의 서재에서 읽을 책을 탐색하고 고르는 흐름을 재설계한 권세린의 UX/UI 리디자인 프로젝트입니다.">
 <title>Millie’s Library — 권세린</title>
-<style>:root{color-scheme:dark;background:#101010}*{box-sizing:border-box}body{margin:0}main{width:100%;margin:0 auto}section{position:relative;margin:0}.plate{display:block;width:100%;height:auto}.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.phone-motion{position:absolute;inset:auto;left:33.6932292%;top:24.6861026%;width:32.7489583%;height:59.7045156%;overflow:hidden;border-radius:17% / 7.5%;box-shadow:none}.phone-motion video{position:absolute;display:block;max-width:none;width:454.9763033%;height:118.1619256%;left:-177.4881517%;top:-9.4091904%;visibility:hidden;pointer-events:none}.phone-motion.is-playing video{visibility:visible}.motion-toggle{position:absolute;z-index:1;right:10px;bottom:10px;min-width:32px;min-height:32px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.85);color:#fff;cursor:pointer;font:700 14px/1 system-ui;opacity:0}.phone-motion:hover .motion-toggle,.motion-toggle:focus-visible{opacity:1}.motion-toggle:focus-visible{outline:2px solid #fff;outline-offset:2px}@media(hover:none){.motion-toggle{opacity:1;right:4px;bottom:4px;min-width:28px;min-height:28px;font-size:12px}}
+<style>:root{color-scheme:dark;background:#101010}*{box-sizing:border-box}body{margin:0}main{width:100%;margin:0 auto}section{position:relative;margin:0}.plate{display:block;width:100%;height:auto}.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.phone-motion{position:absolute;inset:auto;left:33.6932292%;top:24.6861026%;width:32.7489583%;height:59.7045156%;overflow:hidden;border-radius:17% / 7.5%;box-shadow:none}.phone-motion video{position:absolute;display:block;max-width:none;width:454.9763033%;height:118.1619256%;left:-177.4881517%;top:-9.4091904%;visibility:hidden;pointer-events:none}.phone-motion.is-playing video{visibility:visible}
 .wf-carousel{position:absolute;inset:25.1461988% 0 auto;height:60%;overflow:hidden;background:#101010;touch-action:pan-y;isolation:isolate}
 .wf-stage{position:absolute;inset:.97465887% 0 auto;width:100%;height:96.8810916%}
 .wf-card{position:absolute;left:var(--x);top:6.0362173%;width:20.9375%;height:87.9275654%;padding:0;border:0;background:transparent;border-radius:10%;appearance:none;opacity:.6;cursor:pointer;transition:left .44s cubic-bezier(.22,.72,.21,1),top .44s cubic-bezier(.22,.72,.21,1),width .44s cubic-bezier(.22,.72,.21,1),height .44s cubic-bezier(.22,.72,.21,1),opacity .36s ease;-webkit-tap-highlight-color:transparent}
@@ -225,7 +225,6 @@
 <img class="plate" src="media/09-interaction.webp" width="1920" height="2281" alt="" decoding="async" loading="lazy">
 <div class="phone-motion">
 <video src="media/reading-motion.mp4" aria-label="홈, 피드, 내 서재, 내 책장, 독서 캘린더 화면 전환" preload="none" muted playsinline loop></video>
-<button class="motion-toggle" type="button" aria-label="화면 모션 재생" aria-pressed="false"><span aria-hidden="true">▶</span></button>
 </div>
 </section>
 <section aria-labelledby="part-10">
@@ -235,30 +234,27 @@
 </section>
 </main>
 <script>
-const holder=document.querySelector('.phone-motion');
-const clip=holder.querySelector('video');
-const toggle=holder.querySelector('button');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let inView=false, override=null;
-function update(){
-  const shouldPlay=inView&&!document.hidden&&(override??!reduced.matches);
-  if(shouldPlay){clip.play().catch(()=>{});}
-  else{clip.pause();}
+{
+const holder = document.querySelector('.phone-motion');
+const clip = holder.querySelector('video');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let inView = false;
+const update = () => {
+ if (inView && !document.hidden && !reduced.matches) clip.play().catch(() => {});
+ else clip.pause();
+};
+clip.addEventListener('playing', () => holder.classList.add('is-playing'));
+clip.addEventListener('pause', () => holder.classList.remove('is-playing'));
+clip.addEventListener('error', () => holder.classList.remove('is-playing'));
+if ('IntersectionObserver' in window) {
+ new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  update();
+ }, {threshold: .35}).observe(holder);
+} else { inView = true; update(); }
+document.addEventListener('visibilitychange', update);
+reduced.addEventListener('change', update);
 }
-function showState(){
-  const playing=!clip.paused;
-  holder.classList.toggle('is-playing',playing);
-  toggle.setAttribute('aria-label',playing?'화면 모션 일시정지':'화면 모션 재생');
-  toggle.setAttribute('aria-pressed',String(playing));
-  toggle.firstElementChild.textContent=playing?'Ⅱ':'▶';
-}
-clip.addEventListener('playing',showState);
-clip.addEventListener('pause',showState);
-clip.addEventListener('error',showState);
-toggle.addEventListener('click',()=>{override=clip.paused;update();});
-new IntersectionObserver(([e])=>{inView=e.isIntersecting;update();},{threshold:0.4}).observe(holder);
-document.addEventListener('visibilitychange',update);
-reduced.addEventListener('change',()=>{override=null;update();});
 </script>
 <script>
 {
