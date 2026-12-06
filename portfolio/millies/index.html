@@ -125,11 +125,12 @@ toggle.addEventListener('click',()=>{override=clip.paused;update();});
 new IntersectionObserver(([e])=>{inView=e.isIntersecting;update();},{threshold:0.4}).observe(holder);
 document.addEventListener('visibilitychange',update);
 reduced.addEventListener('change',()=>{override=null;update();});
-
+</script>
+<script>
 {
 const carousel=document.querySelector('.wf-carousel'),cards=[...carousel.querySelectorAll('button')];
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-let current=0, direction=1, inView=false, manual=false, timer, pointerStart=null, suppressClick=0;
+let current=0, direction=1, inView=false, timer, pointerStart=null, suppressClick=0;
 function show(n){
   current=Math.max(0,Math.min(cards.length-1,n));
   cards.forEach((card,i)=>{
@@ -142,16 +143,17 @@ function show(n){
     card.tabIndex=Math.abs(rel)<=2?0:-1;
   });
 }
-function run(){
+function run(first=false){
   clearTimeout(timer);
-  if(!inView||manual||document.hidden||reducedMotion.matches||carousel.contains(document.activeElement))return;
+  if(!inView||document.hidden)return;
   timer=setTimeout(()=>{
     if(current===0)direction=1;
     if(current===cards.length-1)direction=-1;
-    show(current+direction);run();
-  },2500);
+    show(current+direction);
+    run();
+  },first?650:reducedMotion.matches?3800:2500);
 }
-function select(n){manual=true;clearTimeout(timer);show(n);}
+function select(n){show(n);run();}
 cards.forEach((card,i)=>card.addEventListener('click',e=>{
   if(e.detail&&performance.now()<suppressClick)return;
   select(i===current?(current===cards.length-1?current-1:current+1):i);
@@ -171,11 +173,14 @@ carousel.addEventListener('pointerup',e=>{
   suppressClick=performance.now()+500;
   select(current+(dx<0?1:-1));
 });
-carousel.addEventListener('focusin',run);
-carousel.addEventListener('focusout',()=>queueMicrotask(run));
-new IntersectionObserver(([entry])=>{inView=entry.intersectionRatio>=.56;run();},{threshold:[0,.56]}).observe(carousel);
-document.addEventListener('visibilitychange',run);
-reducedMotion.addEventListener('change',run);
+new IntersectionObserver(([entry])=>{
+  const visible=entry.isIntersecting&&entry.intersectionRatio>=.015;
+  if(visible===inView)return;
+  inView=visible;
+  run(visible);
+},{threshold:[0,.015]}).observe(carousel);
+document.addEventListener('visibilitychange',()=>run(!document.hidden));
+reducedMotion.addEventListener('change',()=>run());
 show(0);
 }
 </script>
