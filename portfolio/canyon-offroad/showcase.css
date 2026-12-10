@@ -1,0 +1,100 @@
+@font-face{font-family:Pretendard;src:url(assets/Pretendard.woff) format("woff");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+html{background:#fff;color:#000;-webkit-text-size-adjust:100%}
+body{margin:0;font-weight:300;font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+figure,h1,h2,p{margin:0}
+img,video{display:block;width:100%;height:auto}
+.showcase{container-type:inline-size;width:100%;overflow-x:clip}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wide{aspect-ratio:16/9}
+.wide.tall{aspect-ratio:1920/1168}
+.wide>img,.portrait-panel{height:100%;object-fit:cover}
+.intro,.copy{font-size:clamp(15px,1.458333cqw,44px);line-height:1.4;letter-spacing:-.02em;word-break:keep-all}
+.intro{display:grid;grid-template-columns:74.1667% auto;min-height:31.25cqw;padding-block:2.083333cqw 3cqw}
+.intro>div,.role,.copy{padding-inline:1.666667cqw}
+.intro>div>p{max-width:41.2cqw}
+.details{margin-top:1.666667cqw}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+.copy{padding-block:2.083333cqw 2cqw}
+.copy h2{font:inherit;margin:0 0 1.666667cqw}
+.half-wide{aspect-ratio:16/9;min-width:0}
+.experience>.copy,.experience>.portrait-panel,.phone-panel{min-height:56.25cqw}
+.stage{background:#000;padding:5.208333cqw;min-height:60.83333cqw}
+.stage .media{aspect-ratio:16/9}
+.gap{height:10.416667cqw}.gap.short{height:5.833333cqw}
+.media{position:relative;width:100%;height:100%;overflow:hidden;background:#000}
+.media video,.media>.fallback{width:100%;height:100%;object-fit:cover}
+.media.orange{background:#ff6d11}
+.controlled{background:#000}
+.wide.controlled{aspect-ratio:auto}
+.controlled>.media{height:auto;aspect-ratio:16/9}
+.controls{display:flex;justify-content:flex-end;gap:8px;padding-top:8px}
+#hero>.controls{padding:8px clamp(8px,1.2vw,20px) 8px}
+.controls button{display:grid;place-items:center;min-width:40px;min-height:40px;margin:0;padding:0;border:1px solid #fff7;border-radius:50%;background:#111;color:#fff;cursor:pointer}
+.controls button[hidden]{display:none}
+.controls button:hover{background:#292929}
+.controls button:focus-visible{outline:2px solid #ff6d11;outline-offset:3px}
+.phone-panel{display:grid;place-items:center}
+.phone-panel.dark{background:#000}.phone-panel.cream{background:#f1ebe1}
+.phone{width:41.875%;aspect-ratio:402/874;position:relative;border-radius:6%;overflow:hidden;container-type:inline-size}
+.phone>img{height:100%}
+.phone.replay{background:#292120}
+@media (max-width:850px){
+  .intro{grid-template-columns:minmax(0,2.25fr) minmax(0,1fr)}
+  .intro>div>p{max-width:80%}
+}
+@media (max-width:660px){
+  .intro{grid-template-columns:1fr;gap:20px;padding:25px 18px 35px}
+  .intro>div,.role{padding-inline:0}.intro>div>p{max-width:none}
+  .details{margin-top:15px}
+  .intro,.copy{font-size:16px;line-height:1.5}
+  .pair{grid-template-columns:1fr}
+  .copy{padding:25px 18px 32px}.copy h2{margin-bottom:12px}
+  .billboard-space{display:none}
+  .phone-panel{min-height:112.5cqw}
+  .stage{padding:5.2cqw}
+  .phone{width:44%}
+}
+
+.phone-art{position:absolute;inset:0;pointer-events:none}
+
+.intro .details,.intro .role,.showcase-footer{color:#aaa}
+.showcase-footer{
+  min-height:26.197917cqw;
+  padding:0 1.666667cqw 1.666667cqw;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  background:#fff;
+  font-size:clamp(14px,1.458333cqw,44px);
+  line-height:1.4;
+  letter-spacing:-.02em;
+}
+.showcase-footer a{flex:none;color:inherit;text-decoration:none}
+.showcase-footer a:hover{text-decoration:underline;text-underline-offset:.2em}
+.showcase-footer a:focus-visible{outline:2px solid #ff6d11;outline-offset:4px}
+@media(max-width:660px){
+  .showcase-footer{
+    min-height:132px;
+    padding:24px 18px 18px;
+    flex-wrap:wrap;
+    align-items:flex-end;
+    align-content:flex-end;
+    row-gap:12px;
+  }
+  .showcase-footer p{flex:1 1 200px}
+  .showcase-footer a{margin-left:auto}
+}
+
+
+.video-icon-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.controls button svg{display:block;width:22px;height:22px}
+
+/* Figma's desktop line endings; narrower layouts keep the readable font size. */
+.figma-break{display:none}
+@container (min-width: 900px){
+  .figma-copy{white-space:nowrap}
+  .intro>div>.figma-copy{max-width:none}
+  .figma-break{display:revert}
+}
