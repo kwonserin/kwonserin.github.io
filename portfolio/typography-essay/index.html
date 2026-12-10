@@ -207,7 +207,7 @@ main{width:100%;margin:0 auto}
   const cuts = [...document.querySelectorAll('.weight-cut')];
   const render = () => {
     const value = range.valueAsNumber, t = (value - 500) / 400;
-    const weightDelta = t * (t < 0 ? 18 : 28);
+    const weightDelta = t * (t < 0 ? 6 : 28);
     thumb.setAttribute('transform', 'translate(' + (t * (t < 0 ? 860.592 : 822.092)).toFixed(3) + ' 0)');
     glyphs.forEach((glyph, i) => {
       glyph.setAttribute('stroke-width', (2 * Math.max(0, weightDelta)).toFixed(3));
