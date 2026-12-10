@@ -13,26 +13,19 @@ body { margin: 0; color: #111; }
 .index-links a:hover { box-shadow: inset 0 -1px #e9612c; }
 .index-links a:focus-visible { outline: 2px solid #d34c17; outline-offset: -1px; }
 
-.touch-parts { position: absolute; inset: 0; pointer-events: none; }
-.panel .touch-part {
+.panel .touch-figma {
   position: absolute;
-  left: var(--left);
-  top: var(--top);
-  width: var(--width);
+  left: 4.84%;
+  top: 19.94%;
+  width: 86.93%;
   height: auto;
-  transform-origin: 50% 50%;
-  animation: touch-drift var(--speed) ease-in-out var(--phase) infinite both;
-}
-.touch-part.keycap { --speed: 7.8s; --phase: -1.4s; --x: 3%; --y: -8%; --turn: 2deg; }
-.touch-part.stem { --speed: 8.6s; --phase: -4.2s; --x: -3%; --y: -7%; --turn: -1.8deg; }
-.touch-part.spring { --speed: 7.2s; --phase: -2.7s; --x: 3%; --y: -8%; --turn: 1.8deg; }
-.touch-part.sensor { --speed: 9.2s; --phase: -5.8s; --x: -3%; --y: -9%; --turn: -2deg; }
-@keyframes touch-drift {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  50% { transform: translate(var(--x), var(--y)) rotate(var(--turn)); }
+  filter: brightness(1.008);
+  mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent),
+              linear-gradient(to bottom, transparent, #000 1.5%, #000 98.5%, transparent);
+  mask-composite: intersect;
 }
 @media (prefers-reduced-motion: reduce) {
-  .panel .touch-part { animation: none; }
+  .panel .touch-figma { display: none; }
 }
 .showcase-ending { position: relative; }
 .thank-you { position: absolute; top: 59.17926566%; left: 3.33333333%; width: 93.38541667%; }
