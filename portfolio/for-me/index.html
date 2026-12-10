@@ -76,10 +76,16 @@
     .showcase-mockup-motion.is-playing { opacity: 1; }
   </style>
   <script src="motion.js?v=sync-o" defer></script>
+<style id="case-footer-style">
+.case-footer{position:relative;background:#fff}
+.case-footer>img{display:block;width:100%;height:auto}
+.case-footer-top{position:absolute;right:1.7322916667%;top:89.682%;transform:translateY(-50%);width:max(44px,8.6744791667%);height:max(44px,8.74751491%);cursor:pointer;touch-action:manipulation}
+.case-footer-top:focus-visible{outline:2px solid #333;outline-offset:2px}
+</style>
 </head>
 <body>
 <main class="showcase" data-node-id="1582:241">
-  <header class="hero"><h1 class="visually-hidden">FOR-ME</h1><svg class="art" aria-hidden="true" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <header class="hero"><h1 id="case-top" tabindex="-1" class="visually-hidden">FOR-ME</h1><svg class="art" aria-hidden="true" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <rect width="1920" height="1080" fill="#192675"/>
 <path d="M1125.57 589.84V498.576H1179.33V506H1134.41V539.152H1168.97V546.704H1134.41V582.416H1179.72V589.84H1125.57Z" fill="white"/>
 <mask id="stroke0_1255_17736" maskUnits="userSpaceOnUse" x="1124.57" y="497.576" width="57" height="94" fill="black">
@@ -1158,6 +1164,21 @@
 </svg>
 </div></section>
 </main>
+<footer class="case-footer" id="footer" lang="en">
+  <img src="media/project-footer.svg" width="1920" height="503" alt="© 2026 Serin Kwon. FOR-ME is a student concept project." loading="lazy">
+  <a class="case-footer-top" href="#case-top" aria-label="Back to top"></a>
+</footer>
+<script>
+document.querySelector('.case-footer-top').addEventListener('click', event => {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  const heading = document.getElementById('case-top');
+  if (!heading) return;
+  event.preventDefault();
+  heading.focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+});
+</script>
+
 <script>
   const mockupMotionPreference = matchMedia('(prefers-reduced-motion: reduce)');
   for (const mockupVideo of document.querySelectorAll('.showcase-mockup-motion')) {

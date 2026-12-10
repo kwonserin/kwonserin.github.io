@@ -47,11 +47,17 @@
   <title>BRIDGE — 권세린</title>
   <link rel="stylesheet" href="style.css?v=bridge-1637">
   <script src="motion.js?v=bridge-1637" defer></script>
+<style id="case-footer-style">
+.case-footer{position:relative;background:#fff}
+.case-footer>img{display:block;width:100%;height:auto}
+.case-footer-top{position:absolute;right:1.7322916667%;top:89.682%;transform:translateY(-50%);width:max(44px,8.6744791667%);height:max(44px,8.74751491%);cursor:pointer;touch-action:manipulation}
+.case-footer-top:focus-visible{outline:2px solid #333;outline-offset:2px}
+</style>
 </head>
 <body>
   <main class="showcase">
     <header class="hero tile">
-      <h1><img class="media" src="media/hero-current.webp" width="1920" height="1080" alt="BRIDGE" fetchpriority="high"></h1>
+      <h1 id="case-top" tabindex="-1"><img class="media" src="media/hero-current.webp" width="1920" height="1080" alt="BRIDGE" fetchpriority="high"></h1>
     </header>
 
     <section class="pair overview" aria-label="프로젝트 소개">
@@ -159,5 +165,20 @@
       <video class="media" data-play-in-view src="media/slogan-hero-logo.mp4" poster="media/slogan-refined.webp" muted loop playsinline preload="none"></video>
     </section>
   </main>
+<footer class="case-footer" id="footer" lang="en">
+  <img src="media/project-footer.svg" width="1920" height="503" alt="© 2026 Serin Kwon. BRIDGE is a student concept project." loading="lazy">
+  <a class="case-footer-top" href="#case-top" aria-label="Back to top"></a>
+</footer>
+<script>
+document.querySelector('.case-footer-top').addEventListener('click', event => {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  const heading = document.getElementById('case-top');
+  if (!heading) return;
+  event.preventDefault();
+  heading.focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+});
+</script>
+
 </body>
 </html>
