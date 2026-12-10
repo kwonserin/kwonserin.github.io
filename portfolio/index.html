@@ -173,8 +173,9 @@ resize();
 .project-image--link:focus-visible{outline:2px solid #111;outline-offset:3px}
 </style>
 <style id="projects-grid-layout">
-.about-section{min-height:max(100svh,56.25vw)}
-.about-panel{position:relative;top:auto}
+.about-section{min-height:0}
+.about-panel{position:relative;top:auto;min-height:0}
+@media(min-width:701px){.about-panel{padding-bottom:calc(128 * var(--u))}}
 .projects-section{padding-top:0}
 .projects-entry{padding-top:calc(82 * var(--u));scroll-margin-top:0;scroll-snap-stop:always}
 .projects-entry::after{display:none}
