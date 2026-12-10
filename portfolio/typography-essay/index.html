@@ -54,6 +54,13 @@
 body{margin:0}
 main{width:100%;margin:0 auto}
 .plate{display:block;width:100%;height:auto}
+.essay-motion-section{margin:0;padding:0;background:#0b0b0b}
+.essay-motion{aspect-ratio:attr(width type(<number>)) / attr(height type(<number>));object-fit:contain}
+#spacing-motion .essay-motion{aspect-ratio:3/2}
+#size-weight-motion .essay-motion{aspect-ratio:2048/1366}
+.essay-footer{position:relative;background:#fff}
+.essay-back-top{position:absolute;right:.9%;bottom:3%;width:12%;min-width:44px;height:22%;min-height:24px}
+.essay-back-top:focus-visible{outline:2px solid #111;outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .essay-hero{aspect-ratio:16/9;background:#0b0b0b;object-fit:contain}
 .essay-content{position:relative}
@@ -73,12 +80,15 @@ main{width:100%;margin:0 auto}
 </style>
 </head>
 <body>
-<main aria-labelledby="essay-title">
+<main id="essay-top" aria-labelledby="essay-title">
 <h1 id="essay-title" class="sr">Typography Essay: Pretendard</h1>
 <video class="plate essay-hero" src="media/essay-hero-motion.mp4" poster="media/essay-hero.webp" width="1920" height="1080" preload="metadata" muted loop playsinline aria-label="타이포그래피 에세이 표지 모션"></video>
 <div class="essay-content">
 <img class="plate" src="media/essay-revised-01.svg" width="1920" height="7518" alt="프리텐다드 개요, 자형, 아홉 단계 굵기, 자간과 행간 비교" decoding="async">
-<img class="plate" src="media/essay-revised-02.svg" width="1920" height="3190" alt="프리텐다드 포스터와 글자 크기에 따른 서체 밀도 비교" loading="lazy" decoding="async">
+<section class="essay-motion-section" id="spacing-motion" aria-label="자간과 행간 포스터 모션">
+<video class="plate essay-motion" src="media/essay-spacing-motion-v2.mp4" poster="media/essay-spacing-motion-v2.webp" width="3840" height="2560" preload="none" muted loop playsinline aria-label="자간과 행간 비교 포스터 모션"></video>
+</section>
+<img class="plate" src="media/essay-revised-02-after-motion.svg" width="1920" height="1910" alt="글자 크기에 따른 서체 밀도 비교" loading="lazy" decoding="async">
 <img class="plate" src="media/essay-revised-03.svg" width="1920" height="3311" alt="애플 산돌 고딕 네오, 프리텐다드, 본고딕의 획 굵기와 밀도 비교" loading="lazy" decoding="async">
 <span class="essay-spacing-anchor" id="spacing" aria-hidden="true"></span>
 <span class="essay-weight-anchor" id="weight" aria-hidden="true"></span>
@@ -99,7 +109,14 @@ main{width:100%;margin:0 auto}
 <button class="essay-glyph" type="button" style="left:67.84090909090908%" aria-pressed="false" aria-label="ㄹ 자형 축소 보기"><svg viewBox="0 0 565 565" aria-hidden="true" focusable="false"><path fill="#000" d="M 731.44 -105.54 V 347.5 H -1.14 V 530.64 H 753.93 V 672.02 H -168.22 V 209.34 H 564.36 V 32.62 H -171.43 V -105.54 H 731.44 Z"/><rect x=".4997" y=".5" width="564.001" height="564.001" fill="none" stroke="#000" stroke-width=".999373"/></svg></button>
 </div>
 </div>
+<section class="essay-motion-section" id="size-weight-motion" aria-label="크기와 무게 포스터 모션">
+<video class="plate essay-motion" src="media/essay-size-weight.mp4" poster="media/essay-size-weight.webp" width="2048" height="1366" preload="none" muted loop playsinline aria-label="크기와 무게 포스터 모션"></video>
+</section>
 </main>
+<footer class="essay-footer" id="footer">
+<img class="plate" src="media/essay-footer.svg" width="1920" height="503" alt="© 2026 Serin Kwon. Typography Essay is a student concept project." loading="lazy" decoding="async">
+<a class="essay-back-top" href="#essay-top" aria-label="Back to top"></a>
+</footer>
 <script>
 (() => {
  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -148,15 +165,22 @@ main{width:100%;margin:0 auto}
    if (reduce.matches) { cancelAnimationFrame(frame); frame=0; draw(goal); }
   });
  });
- const video = document.querySelector('.essay-hero');
- let visible = !('IntersectionObserver' in window);
- const playback = () => {
-  if (visible && !document.hidden && !reduce.matches) video.play().catch(()=>{});
+ const videos = [...document.querySelectorAll('.essay-hero,.essay-motion')];
+ const visible = new Set('IntersectionObserver' in window ? [] : videos);
+ const playback = () => videos.forEach(video => {
+  if (visible.has(video) && !document.hidden && !reduce.matches) video.play().catch(()=>{});
   else video.pause();
- };
- if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
-  visible=entry.isIntersecting;playback();
- },{threshold:.15}).observe(video);
+ });
+ if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+   for (const entry of entries) {
+    if (entry.isIntersecting && entry.intersectionRatio >= .15) visible.add(entry.target);
+    else visible.delete(entry.target);
+   }
+   playback();
+  },{threshold:.15});
+  videos.forEach(video=>observer.observe(video));
+ }
  document.addEventListener('visibilitychange',playback);
  reduce.addEventListener('change',playback);
  playback();
