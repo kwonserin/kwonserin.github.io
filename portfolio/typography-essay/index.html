@@ -171,12 +171,12 @@ main{width:100%;margin:0 auto}
  const render = (input, which) => {
   const n = Number(input.value), positive = which === 0 ? 70 : 80;
   const x = n >= 0 ? 1169 + 99 * n / 100 : 1169 + 95 * n / 100;
-  const value = n >= 0 ? n * positive / 100 : n * (which === 0 ? 20 : 40) / 100;
+  const value = which === 0 ? -4 + n * (n < 0 ? 16 : 74) / 100 : n * (n < 0 ? 40 : 80) / 100;
   const frac = value / positive;
   const axis = which === 0 ? 'x' : 'y';
   const group = document.getElementById('essay-spacing-type-' + which);
   document.getElementById('essay-spacing-thumb-' + which).setAttribute('transform', 'translate(' + (x-1169) + ' 0)');
-  input.setAttribute('aria-valuetext', value === 0 ? '기준 0%' : (value > 0 ? '+' : '') + +(value.toFixed(1)) + '%');
+  input.setAttribute('aria-valuetext', value === 0 ? '기준 0%' : (n === 0 && which === 0 ? '기준 ' : '') + (value > 0 ? '+' : '') + +(value.toFixed(1)) + '%');
   group.querySelectorAll('path').forEach((path, j) => {
    const state = specimens[which][j];
    if (which === 1) {
@@ -185,8 +185,8 @@ main{width:100%;margin:0 auto}
     return;
    }
    path.removeAttribute('transform');
-   const d = n === 100 ? state.to : n === 0 ? state.from : state.from.map((v,k) =>
-    typeof v === 'string' || n < 0 && state.axes[k] !== axis ? v :
+   const d = n === 100 ? state.to : value === 0 ? state.from : state.from.map((v,k) =>
+    typeof v === 'string' || value < 0 && state.axes[k] !== axis ? v :
     +(v + (state.to[k]-v)*frac).toFixed(4));
    path.setAttribute('d',d.join(' '));
   });
