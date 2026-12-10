@@ -6,14 +6,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: Satoshi;
-  src: url("media/satoshi-medium.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
 * { box-sizing: border-box; }
 
 body {
@@ -28,7 +20,9 @@ body {
   --unit: calc(100cqw / 1920);
   --margin: calc(16 * var(--unit));
   --radius: calc(16 * var(--unit));
-  padding-block: var(--margin) calc(16.36 * var(--unit));
+  display: grid;
+  row-gap: var(--margin);
+  padding-block: var(--margin);
 }
 
 .tile {
@@ -47,23 +41,6 @@ body {
   background: #000;
 }
 
-.wordmark {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: calc(23.6 * var(--unit));
-  margin: 0;
-  color: #fff;
-  font: 500 calc(137.667 * var(--unit)) / 1.5 Satoshi, sans-serif;
-  letter-spacing: calc(-2.7533 * var(--unit));
-}
-
-.symbol {
-  display: block;
-  flex: none;
-  zoom: calc(tan(atan2(100cqw, 1920px)));
-}
-
 .pair {
   display: grid;
   grid-template-columns: minmax(0, 935fr) minmax(0, 935fr);
@@ -71,28 +48,41 @@ body {
   margin-inline: var(--margin);
 }
 
-.overview {
-  height: calc(682 * var(--unit));
-  padding-block: var(--margin);
-}
+/* Tile geometry follows the selected 1920 px design frame. */
+.overview { height: calc(650 * var(--unit)); }
 
-.overview p {
-  margin: 0;
-  padding: calc(40 * var(--unit));
+.copy-tile {
+  padding: calc(32 * var(--unit));
   background: #f5f5f5;
   font-size: calc(28 * var(--unit));
   font-weight: 300;
-  line-height: 1.5;
+  line-height: 1.4;
   letter-spacing: calc(-0.56 * var(--unit));
+  word-break: keep-all;
+}
+
+.copy-tile h2, .copy-tile p { margin: 0; font-weight: inherit; }
+.copy-tile .eyebrow {
+  margin: 0 0 calc(8 * var(--unit));
+  color: #a0a0a0;
+  font-size: calc(16 * var(--unit));
+  line-height: 1.5;
+  letter-spacing: 0;
 }
 
 .wide {
-  height: calc(1258.667 * var(--unit));
+  height: calc(1259 * var(--unit));
   background: #000;
 }
 
-.symbol-motion { height: calc(1258.82 * var(--unit)); }
-.symbol-motion .media { object-fit: contain; }
+.symbol-motion { background: #000001; }
+.symbol-motion .media { object-fit: cover; }
+
+.portraits { height: calc(1249 * var(--unit)); }
+.persona h2 { font-size: inherit; }
+.persona p { margin-top: calc(117 * var(--unit)); }
+
+.media { object-fit: contain; }
 
 .portraits {
   height: calc(1280 * var(--unit));
@@ -120,8 +110,7 @@ body {
 }
 
 .interface {
-  height: calc(1280 * var(--unit));
-  padding-block: calc(15 * var(--unit)) calc(9 * var(--unit));
+  height: calc(1249 * var(--unit));
 }
 
 .interface-details {
@@ -162,37 +151,25 @@ body {
   object-fit: fill;
 }
 
-.mockup-image {
-  position: absolute;
-  left: calc(-72 * var(--unit));
-  top: calc(-50 * var(--unit));
-  width: calc(1080 * var(--unit));
-  height: calc(1350 * var(--unit));
-}
-
-.mockup-right { background: #000; }
-
 @media (max-width: 700px) {
   .showcase { --margin: 8px; --radius: 8px; }
-
   .pair { column-gap: 8px; }
 
-  .overview {
+  .overview, .persona {
     grid-template-columns: 1fr;
     height: auto;
     gap: 8px;
   }
 
-  .overview p {
+  .copy-tile {
     padding: 16px;
     font-size: 14px;
     letter-spacing: -0.02em;
-    word-break: keep-all;
   }
 
+  .copy-tile .eyebrow { margin-bottom: 8px; color: #767676; font-size: 10px; }
   .desktop-break { display: none; }
-
-  .portraits { padding-block: 8px; }
-  .interface { padding-block: 8px 4px; }
+  .persona p { margin-top: 16px; }
+  .persona .tile:last-child { aspect-ratio: 935 / 1249; }
   .interface-details { gap: 8px; }
 }
