@@ -53,8 +53,7 @@
 @media(max-width:700px){:root{--u:calc(100vw / 700);--margin:20px;--header-height:100px;--projects-half-gap:138px;--card-width:clamp(200px,48vw,270px)}body{font-size:14px}.site-header{padding:24px 20px;font-size:14px}.hero{min-height:560px}.display-type{width:calc(2449.417 * 100vw / 1200);height:calc(364 * 100vw / 1200);left:calc(100% - 2449.417 * 100vw / 1200)}.about-section{min-height:0}.about-panel{position:relative;top:auto;min-height:0;padding:56px 20px 90px}.about-content{gap:42px}.intro-row,.history-group{grid-template-columns:1fr;gap:24px}.about-copy h2{text-align:left;margin-bottom:12px}.about-copy p{line-height:1.6;text-align:left;word-break:keep-all}.history-group{padding-top:16px;gap:20px}.history-row{grid-template-columns:76px 1fr;gap:12px}.history-row p{white-space:normal}.history-rows{gap:12px}.projects-section{padding-top:48px}.projects-title-dock{height:auto;padding-top:var(--projects-half-gap);padding-bottom:48px}.projects-heading{position:relative;top:auto;width:100%;height:auto;aspect-ratio:1388.461/232}.project-feature{height:auto;aspect-ratio:16/9}.project-list{margin-top:36px;gap:30px}.project-row,.project-pair{grid-template-columns:1fr;gap:24px;padding-top:24px}.project-row .project-image{grid-row:1}.project-description{gap:24px}.project-name{font-size:clamp(25px,6.8vw,46px);white-space:normal}.project-details{max-width:none}.project-summary{font-size:14px}.tags{gap:6px;margin-top:16px}.tags span{padding:3px 10px}.project-tile .project-description{margin-top:24px;gap:20px;max-width:none}.project-pair{gap:40px}.site-footer{margin-top:100px;padding-top:24px}.footer-info{width:calc(100% - 40px)}.footer-top{grid-template-columns:1fr 1fr;gap:32px 16px}.resume-label{grid-column:1/-1}.resume-label img{width:24px;height:24px}.footer-label{margin-bottom:12px}.footer-bottom{grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;font-size:12px}.footer-display{margin-top:56px;padding-bottom:12px}}
 .custom-cursor{position:fixed;left:0;top:0;width:24px;height:24px;border-radius:0;background:#DEFF82;pointer-events:none;z-index:1000;will-change:transform}.custom-cursor svg{display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-width:none;pointer-events:none}
 body:has(.project-image--link:hover,.site-header a:hover,.site-footer a:hover) .custom-cursor{background:transparent}
-body:has(.project-image--link:hover) .cursor-project,
-body:has(.site-header a:hover,.site-footer a:hover) .cursor-menu{display:block}
+body:has(.project-image--link:hover,.site-header a:hover,.site-footer a:hover) .custom-cursor svg{display:block}
 .custom-cursor[hidden]{display:none}.has-custom-cursor,.has-custom-cursor *{cursor:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}.project-card,.typography-stage{will-change:auto}.type-flow{animation:none;will-change:auto}}
 </style><script type="module">// Rear cards sample the leader's actual position history, including turns.
@@ -224,13 +223,8 @@ resize();
 </style>
 </head>
 <body><div class="custom-cursor" aria-hidden="true" hidden>
-<svg class="cursor-project" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="14" y="14" width="12" height="12" fill="#DEFF82"/>
-<rect x="2" y="2" width="36" height="36" stroke-width="4" stroke="#DEFF82"/>
-</svg>
-<svg class="cursor-menu" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M18 32L14 32L14 -1.74846e-07L18 0L18 32Z" fill="#DEFF82"/>
-<path d="M32 14V18L0 18L0 14L32 14Z" fill="#DEFF82"/>
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 0L32 32H0L16 0Z" fill="#DEFF82"/>
 </svg>
 </div><a class="skip-link" href="#about">&#49548;&#44060; &#48376;&#47928;&#51004;&#47196; &#44148;&#45320;&#46832;&#44592;</a>
 <header class="site-header"><a class="wordmark" href="#main" aria-label="&#47700;&#51064;&#51004;&#47196;"><span>kwon serin</span><span>digital designer</span></a><nav class="main-nav" aria-label="&#47700;&#51064; &#47700;&#45684;"><a href="#about" data-section="about">about</a><a href="#projects" data-section="projects">projects</a></nav></header>
