@@ -126,13 +126,19 @@
 @keyframes millie-outro-right{from{background-position:116.4923572003218% 0}to{background-position:-34.99597747385358% 0}}
 @media(prefers-reduced-motion:reduce){.millie-outro-motion.ready{visibility:hidden}}
 </style>
+<style>
+.millies-hero-slide{position:absolute;left:44.6875%;top:27.87037037%;width:23.33333333%;height:auto;pointer-events:none;opacity:0;clip-path:polygon(31% 2.5%,99.3% .2%,72% 99.5%,.2% 98.7%)}
+.millies-hero-slide.ready{opacity:1}
+@media(prefers-reduced-motion:reduce){.millies-hero-slide{display:none}}
+</style>
 </head>
 <body>
 <main aria-labelledby="project-title">
 <h1 class="sr" id="project-title">밀리의 서재 UX/UI 리디자인</h1>
 <section aria-labelledby="part-1">
 <h2 class="sr" id="part-1">Millie’s Library · Reading mobile app redesign</h2>
-<img class="plate" src="media/01-hero.webp" width="1920" height="1080" alt="" fetchpriority="high">
+<img class="plate" src="media/01-hero-slide.svg" width="1920" height="1080" alt="" fetchpriority="high">
+<video class="millies-hero-slide" src="media/hero-slide.mp4" width="448" height="704" autoplay muted loop playsinline disablepictureinpicture aria-hidden="true" tabindex="-1" onplaying="this.classList.add('ready')"></video>
 
 </section>
 <section aria-labelledby="part-2">
