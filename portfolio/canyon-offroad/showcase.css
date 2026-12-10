@@ -30,7 +30,7 @@ img,video{display:block;width:100%;height:auto}
 .controlled>.media{height:auto;aspect-ratio:16/9}
 .controls{display:flex;justify-content:flex-end;gap:clamp(8px,.65vw,12px);padding-top:clamp(8px,.65vw,12px)}
 #hero>.controls{padding:8px clamp(8px,1.2vw,20px) 8px}
-.controls button{display:grid;place-items:center;width:clamp(44px,3vw,56px);height:clamp(44px,3vw,56px);flex:none;margin:0;padding:0;border:1px solid #fff7;border-radius:50%;background:#111;color:#fff;cursor:pointer}
+.controls button{display:grid;place-items:center;width:clamp(44px,3.8vw,56px);height:clamp(44px,3.8vw,56px);flex:none;margin:0;padding:0;border:1px solid #fff7;border-radius:50%;background:#111;color:#fff;cursor:pointer}
 .controls button[hidden]{display:none}
 .controls button:hover{background:#292929}
 .controls button:focus-visible{outline:2px solid #ff6d11;outline-offset:3px}
@@ -60,7 +60,7 @@ img,video{display:block;width:100%;height:auto}
 
 .intro .details,.intro .role{color:#aaa}
 .video-icon-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
-.controls button svg{display:block;width:clamp(24px,1.6vw,32px);height:clamp(24px,1.6vw,32px)}
+.controls button svg{display:block;width:clamp(24px,2vw,32px);height:clamp(24px,2vw,32px)}
 
 /* Figma's desktop line endings; narrower layouts keep the readable font size. */
 .figma-break{display:none}
