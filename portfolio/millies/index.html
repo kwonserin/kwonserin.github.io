@@ -115,6 +115,10 @@
 @media(prefers-reduced-motion:reduce){.component-motion.loaded{visibility:hidden}}
 </style>
 <style>
+.millie-back-to-top{position:absolute;z-index:3;right:max(12px,2.6041666667%);bottom:max(12px,4.6296296296%);width:max(28px,2.5%);aspect-ratio:1;display:block;border-radius:50%;touch-action:manipulation}
+.millie-back-to-top svg{display:block;width:100%;height:100%}
+.millie-back-to-top::before{content:"";position:absolute;inset:min(0px,calc((100% - 44px)/2))}
+.millie-back-to-top:focus-visible{outline:2px solid #111;outline-offset:4px}
 .millie-outro-motion{position:absolute;inset:0;overflow:hidden;pointer-events:none;visibility:hidden;background:#ffef03}
 .millie-outro-motion.ready{visibility:visible}
 .millie-outro-line{position:absolute;left:0;right:0;height:17.7777778%;background-repeat:repeat-x;background-size:294.21875% 100%}
@@ -134,7 +138,7 @@
 </head>
 <body>
 <main aria-labelledby="project-title">
-<h1 class="sr" id="project-title">밀리의 서재 UX/UI 리디자인</h1>
+<h1 class="sr" id="project-title" tabindex="-1">밀리의 서재 UX/UI 리디자인</h1>
 <section aria-labelledby="part-1">
 <h2 class="sr" id="part-1">Millie’s Library · Reading mobile app redesign</h2>
 <img class="plate" src="media/01-hero-slide.svg" width="1920" height="1080" alt="" fetchpriority="high">
@@ -292,6 +296,22 @@
 <div class="millie-outro-line second"></div>
 <img class="millie-outro-hand" src="media/outro-hand.webp" width="740" height="870" alt="" decoding="async">
 </div>
+<a class="millie-back-to-top" href="#project-title" aria-label="맨 위로 돌아가기">
+<svg width="48" height="48" viewBox="1822 982 48 48" fill="none" aria-hidden="true" focusable="false">
+<rect x="1822" y="1030" width="48" height="48" rx="24" transform="rotate(-90 1822 1030)" fill="black"/>
+<path d="M1853 1003L1851.6 1004.43L1847 999.825V1016H1845V999.825L1840.4 1004.4L1839 1003L1846 996L1853 1003Z" fill="white"/>
+</svg>
+</a>
+<script>
+document.querySelector('.millie-back-to-top').addEventListener('click',event=>{
+ if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ const heading=document.querySelector('#project-title');
+ if(!heading)return;
+ event.preventDefault();
+ heading.focus({preventScroll:true});
+ window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+});
+</script>
 <script>
 (() => {
  const layer = document.querySelector('.millie-outro-motion');
