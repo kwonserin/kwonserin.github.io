@@ -1,0 +1,14 @@
+* { box-sizing: border-box; }
+html { color-scheme: light; background: #fff; }
+body { margin: 0; color: #111; }
+.showcase { width: 100%; }
+.panel { position: relative; margin: 0; }
+.panel img, .panel video { display: block; width: 100%; height: auto; }
+.panel video { object-fit: cover; pointer-events: none; }
+.panel .meet-video { position: absolute; left: 50.833333%; top: 48.034934%; width: 45.833333%; height: 43.231441%; }
+.panel .sample-video { width: 93.333333%; margin-inline: auto; aspect-ratio: 16 / 9; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: -1px; padding: 0; border: 0; }
+.index-links { position: absolute; left: 35%; right: 3.333333%; top: 0; height: 37.473002%; display: grid; grid-template-rows: 59fr repeat(3, 96fr); }
+.index-links a { display: block; min-height: 0; }
+.index-links a:hover { box-shadow: inset 0 -1px #e9612c; }
+.index-links a:focus-visible { outline: 2px solid #d34c17; outline-offset: -1px; }

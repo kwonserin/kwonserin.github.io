@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SOUND: a web design showcase for the Teenage Engineering EP–133 K.O. II sampler, by Serin Kwon.">
+<meta name="theme-color" content="#edf0f1">
+<title>SOUND — Teenage Engineering EP–133 K.O. II | Serin Kwon</title>
+<link rel="stylesheet" href="showcase.css">
+<script>
+if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+  history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+  addEventListener("pageshow", () => requestAnimationFrame(() => scrollTo(0, 0)), { once: true });
+}
+</script>
+</head>
+<body>
+<main class="showcase">
+  <header class="panel" aria-labelledby="title">
+    <h1 id="title" class="visually-hidden">Sound: Teenage Engineering EP–133 K.O. II</h1>
+    <img src="media/hero.webp" width="1920" height="1040" alt="Two illustrated hands reach toward the EP–133 K.O. II beneath the orange pixel-lettered SOUND title. Teenage Engineering Product Showcase. Web Design, 2026." fetchpriority="high">
+  </header>
+  <section class="panel" id="meet" aria-labelledby="meet-title">
+    <h2 id="meet-title" class="visually-hidden">01 / Meet</h2>
+    <img src="media/meet.webp" width="1920" height="1145" alt="Every sound has a place to begin. Meet the EP–133 K.O. II, a sampler that brings everyday sounds to your fingertips. Explore its controls, capture a moment, and turn small fragments into a beat of your own.">
+    <video class="meet-video" width="880" height="495" aria-label="A hand plays the sampler pads" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="media/meet-poster.webp" src="media/meet.mp4"></video>
+  </section>
+  <section class="panel" id="sample" aria-labelledby="sample-title">
+    <h2 id="sample-title" class="visually-hidden">02 / Sample</h2>
+    <img src="media/sample-intro.webp" width="1920" height="760" alt="Six steps: Find a Sound, Record a Moment, Chop the Sample, Play the Pads, Build a Pattern, and Shape the Beat." loading="lazy">
+    <video class="sample-video" width="1792" height="1008" aria-label="Recording a sound from a vinyl record into the sampler" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="media/sample-poster.webp" src="media/sample.mp4"></video>
+  </section>
+  <section class="panel" id="touch" aria-labelledby="touch-title">
+    <h2 id="touch-title" class="visually-hidden">03 / Touch</h2>
+    <img src="media/touch.webp" width="1920" height="3007" alt="Every press starts at your fingertips. An exploded view shows the keycap, stem, spring, and sensor against the vertical word TOUCH." loading="lazy">
+  </section>
+  <section class="panel" id="connect" aria-labelledby="connect-title">
+    <h2 id="connect-title" class="visually-hidden">04 / Connect</h2>
+    <img src="media/connect.webp" width="1920" height="1778" alt="Your sound does not end at the pads. The sampler's front and back are shown alongside its connections for bringing in new sounds and connecting other instruments." loading="lazy">
+  </section>
+  <nav class="panel section-index" aria-label="Showcase sections">
+    <img src="media/index.webp" width="1920" height="926" alt="" loading="lazy">
+    <div class="index-links">
+      <a href="#meet"><span class="visually-hidden">01 / Meet</span></a>
+      <a href="#sample"><span class="visually-hidden">02 / Sample</span></a>
+      <a href="#touch"><span class="visually-hidden">03 / Touch</span></a>
+      <a href="#connect"><span class="visually-hidden">04 / Connect</span></a>
+    </div>
+  </nav>
+</main>
+</body>
+</html>
