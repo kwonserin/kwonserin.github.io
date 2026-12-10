@@ -28,9 +28,9 @@ img,video{display:block;width:100%;height:auto}
 .controlled{background:#000}
 .wide.controlled{aspect-ratio:auto}
 .controlled>.media{height:auto;aspect-ratio:16/9}
-.controls{display:flex;justify-content:flex-end;gap:8px;padding-top:8px}
+.controls{display:flex;justify-content:flex-end;gap:clamp(8px,.65vw,12px);padding-top:clamp(8px,.65vw,12px)}
 #hero>.controls{padding:8px clamp(8px,1.2vw,20px) 8px}
-.controls button{display:grid;place-items:center;min-width:40px;min-height:40px;margin:0;padding:0;border:1px solid #fff7;border-radius:50%;background:#111;color:#fff;cursor:pointer}
+.controls button{display:grid;place-items:center;width:clamp(44px,3vw,56px);height:clamp(44px,3vw,56px);flex:none;margin:0;padding:0;border:1px solid #fff7;border-radius:50%;background:#111;color:#fff;cursor:pointer}
 .controls button[hidden]{display:none}
 .controls button:hover{background:#292929}
 .controls button:focus-visible{outline:2px solid #ff6d11;outline-offset:3px}
@@ -58,38 +58,9 @@ img,video{display:block;width:100%;height:auto}
 
 .phone-art{position:absolute;inset:0;pointer-events:none}
 
-.intro .details,.intro .role,.showcase-footer{color:#aaa}
-.showcase-footer{
-  min-height:26.197917cqw;
-  padding:0 1.666667cqw 1.666667cqw;
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-between;
-  gap:24px;
-  background:#fff;
-  font-size:clamp(14px,1.458333cqw,44px);
-  line-height:1.4;
-  letter-spacing:-.02em;
-}
-.showcase-footer a{flex:none;color:inherit;text-decoration:none}
-.showcase-footer a:hover{text-decoration:underline;text-underline-offset:.2em}
-.showcase-footer a:focus-visible{outline:2px solid #ff6d11;outline-offset:4px}
-@media(max-width:660px){
-  .showcase-footer{
-    min-height:132px;
-    padding:24px 18px 18px;
-    flex-wrap:wrap;
-    align-items:flex-end;
-    align-content:flex-end;
-    row-gap:12px;
-  }
-  .showcase-footer p{flex:1 1 200px}
-  .showcase-footer a{margin-left:auto}
-}
-
-
+.intro .details,.intro .role{color:#aaa}
 .video-icon-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
-.controls button svg{display:block;width:22px;height:22px}
+.controls button svg{display:block;width:clamp(24px,1.6vw,32px);height:clamp(24px,1.6vw,32px)}
 
 /* Figma's desktop line endings; narrower layouts keep the readable font size. */
 .figma-break{display:none}
