@@ -81,11 +81,11 @@ main{width:100%;margin:0 auto}
 <link rel="stylesheet" href="../showing-close.css?v=3">
 <link rel="stylesheet" href="../showing-cursor.css?v=2">
 <script src="../showing-cursor.js?v=1" defer></script>
-<script src="../showing-close.js?v=1" defer></script>
+<script src="../showing-close-safe.js?v=1" defer></script>
 </head>
 <body>
 <main id="essay-top" aria-labelledby="essay-title">
-<h1 id="essay-title" class="sr">Typography Essay: Pretendard</h1>
+<h1 id="essay-title" class="sr" tabindex="-1">Typography Essay: Pretendard</h1>
 <video class="plate essay-hero" src="media/essay-hero-motion.mp4" poster="media/essay-hero.webp" width="1920" height="1080" preload="metadata" muted loop playsinline aria-label="타이포그래피 에세이 표지 모션"></video>
 <div class="essay-content">
 <img class="plate" src="media/essay-revised-01.svg" width="1920" height="7518" alt="프리텐다드 개요, 자형, 아홉 단계 굵기, 자간과 행간 비교" decoding="async">
@@ -121,6 +121,14 @@ main{width:100%;margin:0 auto}
 <img class="plate" src="media/essay-footer.svg" width="1920" height="503" alt="© 2026 Serin Kwon. Typography Essay is a student concept project." loading="lazy" decoding="async">
 <a class="essay-back-top" href="#essay-top" aria-label="Back to top"></a>
 </footer>
+<script>
+document.querySelector('.essay-back-top').addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  event.preventDefault();
+  document.getElementById('essay-title').focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+});
+</script>
 <script>
 (() => {
  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
