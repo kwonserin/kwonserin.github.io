@@ -48,6 +48,45 @@
 <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg">
   <link rel="stylesheet" href="style.css?v=bridge-1637">
   <script src="motion.js?v=bridge-1637" defer></script>
+<style id="project-intro-style">
+@font-face {
+  font-family: Bridge Overview;
+  src: url("https://cdn.jsdelivr.net/gh/Freesentation/freesentation@main/woff2/Freesentation-3Light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+.project-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  align-content: start;
+  min-height: 28.38541667cqw;
+  padding: 2.08333333cqw 1.66666667cqw;
+  background: #fff;
+  color: #000;
+  font-family: Bridge Overview, Pretendard, "Apple SD Gothic Neo", sans-serif;
+  font-size: 1.45833333cqw;
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: -.02em;
+  word-break: keep-all;
+}
+.project-intro p { max-width: 42.4cqw; }
+.project-intro p, .project-intro dl, .project-intro dd, .project-intro ul { margin: 0; }
+.project-intro ul { padding: 0; list-style: none; }
+.project-intro dl { color: #a8a8a8; }
+.project-intro .project-intro-details { margin-top: 1.875cqw; }
+@media (max-width: 700px) {
+  .project-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    min-height: 0;
+    padding: 32px 20px 52px;
+    font-size: 16px;
+  }
+  .project-intro p { max-width: none; }
+  .project-intro .project-intro-details { margin-top: 1em; }
+}
+</style>
 <style id="case-footer-style">
 .case-footer{position:relative;background:#fff}
 .case-footer>img{display:block;width:100%;height:auto}
@@ -65,25 +104,26 @@
       <h1 id="case-top" tabindex="-1"><img class="media" src="media/hero-current.webp" width="1920" height="1080" alt="BRIDGE" fetchpriority="high"></h1>
     </header>
 
-    <section class="pair overview" aria-label="프로젝트 소개">
-      <div class="tile copy-tile">
-        <h2 class="eyebrow">PROJECT OVERVIEW</h2>
-        <p>BRIDGE는 재취업을 준비하는 시니어의 경험과 전문성을<br class="desktop-break">
-          기업의 직무 언어로 풀어내는 커리어 브랜딩 프로젝트입니다.<br class="desktop-break">
-          AI 음성 인터뷰로 현장에서 쌓아온 경험을 듣고 핵심 역량을<br class="desktop-break">
-          찾아, 이력서, 포트폴리오, 기업 제안서의 세 가지 형태로<br class="desktop-break">
-          구성했습니다. 이 과정에서 설계한 앱 경험을 로고, 명함,<br class="desktop-break">
-          사원증, 웹사이트로 확장해 하나의 브랜드로 보여줍니다.</p>
+    <section class="project-intro" id="project-overview" aria-label="프로젝트 소개">
+      <div class="project-intro-main">
+        <p>BRIDGE는 재취업을 준비하는 시니어의 경험과 전문성을 기업의 직무 언어로 풀어내는 커리어 브랜딩 프로젝트입니다. AI 음성 인터뷰로 현장에서 쌓아온 경험을 듣고 핵심 역량을 찾아, 이력서, 포트폴리오, 기업 제안서의 세 가지 형태로 구성했습니다. 이 과정에서 설계한 앱 경험을 로고, 명함, 사원증, 웹사이트로 확장해 하나의 브랜드로 보여줍니다.</p>
+        <dl class="project-intro-details" lang="en">
+          <dt>PROJECT DETAILS:</dt>
+          <dd>2026, DIGITAL CONTENT PRODUCTION PROJECT</dd>
+        </dl>
       </div>
-      <div class="tile copy-tile">
-        <h2 class="eyebrow">PROJECT DETAILS</h2>
-        <p>2026년 디지털콘텐츠 제작 프로젝트로, BRIDGE의<br class="desktop-break">
-          브랜드 아이덴티티와 모바일 앱 UX/UI, 쇼잉 웹을<br class="desktop-break">
-          디자인했습니다. 로고, 명함, 사원증 등 브랜드 비주얼을<br class="desktop-break">
-          제작하고, AI 음성 인터뷰부터 이력서·포트폴리오·기업<br class="desktop-break">
-          제안서가 완성되는 흐름을 설계했습니다. 브랜드 심볼과<br class="desktop-break">
-          음성 인터뷰 화면은 모션으로 구현했습니다.</p>
-      </div>
+      <dl class="project-intro-role" lang="en">
+        <dt>ROLE:</dt>
+        <dd>
+          <ul>
+            <li>VISUAL IDENTITY</li>
+            <li>MOBILE APP UX/UI DESIGN</li>
+            <li>BRAND APPLICATIONS</li>
+            <li>MOTION DESIGN</li>
+            <li>WEB DESIGN</li>
+          </ul>
+        </dd>
+      </dl>
     </section>
 
     <section class="wide tile symbol-motion" id="symbol-motion" aria-label="브랜드 심볼 모션">
