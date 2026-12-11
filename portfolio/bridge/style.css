@@ -57,7 +57,7 @@ body {
   font-size: calc(28 * var(--unit));
   font-weight: 300;
   line-height: 1.4;
-  letter-spacing: calc(-0.56 * var(--unit));
+  letter-spacing: 0;
   word-break: keep-all;
 }
 
@@ -164,7 +164,7 @@ body {
   .copy-tile {
     padding: 16px;
     font-size: 14px;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
 
   .copy-tile .eyebrow { margin-bottom: 8px; color: #767676; font-size: 10px; }

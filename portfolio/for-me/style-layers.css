@@ -12,7 +12,7 @@ body { margin: 0; background: #fff; color: #000; }
   font-family: "Sandoll GothicNeo1", Pretendard, "Apple SD Gothic Neo", sans-serif;
   font-size: clamp(16px, 1.45833vw, 36px);
   line-height: 1.5;
-  letter-spacing: -.02em;
+  letter-spacing: 0;
   word-break: keep-all;
 }
 .art { display: block; width: 100%; height: auto; }
