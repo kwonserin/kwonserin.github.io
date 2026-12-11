@@ -1,0 +1,36 @@
+@font-face {
+  font-family: "Portfolio Overview";
+  src: url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+#project-overview.project-intro {
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  align-content: start;
+  min-height: 28.385416667vw;
+  padding: 2.083333333vw 1.666666667vw;
+  background: #fff;
+  color: #000;
+  font: 400 1.458333333vw/1.4 "Portfolio Overview", Pretendard, "Apple SD Gothic Neo", sans-serif;
+  letter-spacing: 0;
+  word-break: keep-all;
+}
+#project-overview :is(p, dl, dt, dd, ul) { margin: 0; }
+#project-overview ul { list-style: none; padding: 0; }
+#project-overview dl { color: #aaa; }
+#project-overview .project-intro-details { margin-top: 1.875vw; }
+@media (max-width: 700px) {
+  #project-overview.project-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    min-height: 0;
+    padding: 32px 20px 52px;
+    font-size: 16px;
+  }
+  #project-overview .overview-break { display: none; }
+  #project-overview .project-intro-details { margin-top: 1em; }
+}
