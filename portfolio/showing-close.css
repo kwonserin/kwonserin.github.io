@@ -1,15 +1,19 @@
 /* Shared fixed close link for portfolio case studies. */
 .showing-close {
   all: unset;
+  /* Match the close control in the supplied 1920-wide layout. */
+  --close-size: max(24px, 2.5vw);
+  --close-top: max(14px, 3.489583vw);
+  --close-right: max(12px, 3.072917vw);
   box-sizing: border-box;
   position: fixed;
-  top: max(24px, calc(env(safe-area-inset-top, 0px) + 12px));
-  right: max(24px, calc(env(safe-area-inset-right, 0px) + 12px));
+  top: calc(env(safe-area-inset-top, 0px) + var(--close-top));
+  right: calc(env(safe-area-inset-right, 0px) + var(--close-right));
   z-index: 10000;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: var(--close-size);
+  height: var(--close-size);
   border-radius: 50%;
   opacity: 0;
   transform: translateY(-5px);
@@ -18,7 +22,13 @@
   cursor: pointer;
   transition: opacity .16s ease, transform .16s ease, visibility 0s .16s;
 }
-.showing-close svg { display: block; width: 48px; height: 48px; overflow: visible; }
+.showing-close svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.showing-close::after {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((var(--close-size) - 44px) / 2));
+  border-radius: inherit;
+}
 .showing-close svg g { filter: drop-shadow(0 1px 1px rgba(0,0,0,.7)); }
 .showing-close.is-visible, .showing-close:focus-visible {
   opacity: 1;
@@ -28,9 +38,6 @@
   transition-delay: 0s;
 }
 .showing-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 7px #262626; }
-@media (max-width: 600px) {
-  .showing-close { top: max(16px, calc(env(safe-area-inset-top, 0px) + 12px)); right: max(16px, calc(env(safe-area-inset-right, 0px) + 12px)); }
-}
 @media (prefers-reduced-motion: reduce) {
   .showing-close { transition: none; transform: none; }
 }
