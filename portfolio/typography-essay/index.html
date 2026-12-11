@@ -78,6 +78,9 @@ main{width:100%;margin:0 auto}
 .essay-spacing-control{position:absolute;display:flex;align-items:center;left:55.41666666666667%;width:11.145833333333334%;height:max(44px,2.3vw);transform:translateY(-50%);border-radius:6px}
 .essay-spacing-control.tracking{top:39.001692047377325%}
 .essay-spacing-control.leading{top:49.07706506691279%}
+.essay-size-specimen{position:relative}
+.essay-size-layer{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.essay-spacing-control.size{top:28.28272251%;left:55.86197917%;width:11.14583333%}
 .essay-spacing-control:has(input:focus-visible){outline:1.5px solid #222;outline-offset:2px}
 .essay-spacing-control input{display:block;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0;appearance:none;touch-action:pan-y}
 .essay-spacing-control input::-webkit-slider-thumb{appearance:none;width:1.0416667vw;height:1.0416667vw;border-radius:2px}
@@ -97,7 +100,20 @@ main{width:100%;margin:0 auto}
 <section class="essay-motion-section" id="spacing-motion" aria-label="자간과 행간 포스터 모션">
 <video class="plate essay-motion" src="media/essay-spacing-motion-v2.mp4" poster="media/essay-spacing-motion-v2.webp" width="3840" height="2560" preload="none" muted loop playsinline aria-label="자간과 행간 비교 포스터 모션"></video>
 </section>
+<section class="essay-size-specimen" id="size" aria-label="서체 크기 비교">
 <img class="plate" src="media/essay-revised-02-after-motion.svg" width="1920" height="1910" alt="글자 크기에 따른 서체 밀도 비교" loading="lazy" decoding="async">
+<svg class="essay-size-layer" viewBox="0 9878 1920 1910" aria-hidden="true" focusable="false">
+<path fill="#F7F7F7" d="M380 10125h1160v586H380z"/>
+<path id="essay-size-type-0" fill="black" d="M826.023 10146.2V10167.3C826.023 10192.9 826.023 10217.3 818.211 10254.6L796.531 10252.7C800.145 10237.2 802.195 10223.7 803.367 10211.1L699.266 10216.5L696.336 10199L804.344 10194.9C804.734 10185.4 804.734 10176.3 804.734 10167.3V10163.8H701.609V10146.2H826.023ZM843.797 10266.1V10283.9H682.859V10266.1H843.797ZM995.172 10129.8V10306.4H973.297V10129.8H995.172ZM942.438 10148.6C942.438 10201.1 922.125 10245.8 860.211 10275.1L848.883 10257.8C895.074 10235.8 916.559 10205.9 920.367 10165.8H857.867V10148.6H942.438ZM1102.41 10147V10262.6H1018.81V10147H1102.41ZM1040.1 10164V10245.2H1080.73V10164H1040.1ZM1150.84 10129.8V10197.6H1177.99V10216H1150.84V10306.4H1129.16V10129.8H1150.84ZM1315.7 10129.8V10196.8H1342.84V10214.6H1315.7V10306.6H1294.02V10129.8H1315.7ZM1267.26 10146.6V10164.2H1206.32V10245.2C1233.76 10245.2 1255.44 10243.9 1279.76 10239.6L1282.3 10257.9C1254.95 10262.6 1231.12 10263.4 1199.29 10263.4H1184.64V10146.6H1267.26Z"/>
+<path id="essay-size-type-1" fill="black" d="M470.797 10339.4V10356.8H413.18V10396C445.309 10395.8 464.547 10394.6 486.422 10390.2L488.766 10407C465.133 10412.4 443.453 10413 405.953 10413H391.695V10339.4H470.797ZM524.117 10329.8V10364.6H548.727V10382.4H524.117V10418.1H502.438V10329.8H524.117ZM524.117 10425.7V10472.6H430.367V10486.7H529.586V10504.2H408.883V10456.2H502.438V10443.1H408.688V10425.7H524.117ZM687.992 10329.8V10397.6H715.141V10415.8H687.992V10506.6H666.508V10329.8H687.992ZM637.992 10345.2V10411.9H578.617V10447C606.547 10446.8 628.324 10445.6 653.031 10441.3L654.984 10458.9C627.836 10463.8 603.617 10465 571.586 10465H557.133V10394.5H616.312V10362.8H556.742V10345.2H637.992ZM781.164 10380C781.164 10408.9 798.156 10439.4 826.672 10451.3L814.758 10468.5C793.859 10459.5 778.625 10441 770.617 10418.5C762.414 10442.7 746.984 10463 726.281 10472.8L713.781 10455.8C741.711 10442.9 759.094 10410.1 759.094 10380V10365.2H720.227V10347.2H819.836V10365.2H781.164V10380ZM861.438 10329.8V10506.4H839.562V10329.8H861.438ZM1022.38 10379.8V10397H900.117V10336.3H921.602V10379.8H1022.38ZM1040.55 10417.5V10434.7H879.219V10417.5H1040.55ZM1023.55 10484.7V10502.3H898.555V10450.3H920.234V10484.7H1023.55Z"/>
+<path id="essay-size-type-2" fill="black" d="M777 10539V10612.6H691.844V10539H777ZM713.328 10556.4V10595.6H755.516V10556.4H713.328ZM829.539 10529.8V10619.7H808.055V10529.8H829.539ZM829.539 10627.7V10673.4H734.422V10687.6H834.812V10704.8H712.938V10657.8H808.445V10644.7H712.742V10627.7H829.539ZM991.07 10610.1V10627.3H938.727V10667.7H1009.04V10685.5H847.711V10667.7H917.242V10627.3H867.242V10542.9H989.703V10560.3H888.922V10610.1H991.07ZM1069.79 10542.1C1097.72 10541.9 1118.23 10559.7 1118.42 10584.7C1118.23 10609.9 1097.72 10627.5 1069.79 10627.5C1042.05 10627.5 1021.35 10609.9 1021.35 10584.7C1021.35 10559.7 1042.05 10541.9 1069.79 10542.1ZM1069.79 10560.9C1054.36 10560.9 1042.84 10570.1 1042.84 10584.7C1042.84 10599.5 1054.36 10608.5 1069.79 10608.5C1085.41 10608.5 1097.13 10599.5 1097.13 10584.7C1097.13 10570.1 1085.41 10560.9 1069.79 10560.9ZM1159.63 10529.8V10706.6H1137.95V10529.8H1159.63ZM1013.34 10651.9C1045.18 10651.9 1089.32 10651.5 1127.41 10646L1129.16 10661.9C1089.52 10669.5 1047.13 10669.7 1016.08 10669.7L1013.34 10651.9ZM1278.98 10585.9C1278.98 10612 1293.83 10640.6 1320.98 10653.5L1308.87 10669.9C1289.82 10661 1275.96 10643.5 1268.63 10622.8C1260.82 10645.1 1246.27 10663.9 1226.05 10673L1214.14 10656.2C1241.88 10643.7 1257.5 10613.6 1257.5 10585.9V10576.7H1219.8V10559.3H1257.5V10533.5H1279.18V10559.3H1316.29V10576.7H1278.98V10585.9ZM1355.16 10529.8V10599.7H1382.3V10617.9H1355.16V10706.4H1333.48V10529.8H1355.16ZM1528.6 10529.8V10706.6H1506.73V10529.8H1528.6ZM1433.48 10542.7C1460.05 10542.7 1479.38 10566.9 1479.58 10605C1479.38 10643.5 1460.05 10667.5 1433.48 10667.5C1406.73 10667.5 1387.39 10643.5 1387.39 10605C1387.39 10566.9 1406.73 10542.7 1433.48 10542.7ZM1433.48 10562.2C1418.45 10562.2 1408.29 10578.1 1408.29 10605C1408.29 10632.2 1418.45 10648 1433.48 10648C1448.33 10648 1458.48 10632.2 1458.48 10605C1458.48 10578.1 1448.33 10562.2 1433.48 10562.2Z"/>
+<g transform="translate(1082.55 10418.2)">
+<path d="M0 0h194" fill="none" stroke="#000" stroke-width="1.5"/>
+<g fill="#DCFA3A" stroke="#000" stroke-width="1"><rect x="-7" y="-7" width="14" height="14"/><rect x="187" y="-7" width="14" height="14"/><circle id="essay-size-thumb" cx="97" cy="0" r="7.5"/></g>
+</g>
+</svg>
+<label class="essay-spacing-control size"><input id="essay-size" type="range" min="100" max="300" step="1" value="200" aria-label="서체 크기 조절" aria-valuetext="200px"></label>
+</section>
 <div class="essay-weight-design"><img class="plate" src="media/essay-revised-03.svg" width="1920" height="3311" alt="애플 산돌 고딕 네오, 프리텐다드, 본고딕의 획 굵기와 밀도 비교" loading="lazy" decoding="async"></div>
 <span class="essay-spacing-anchor" id="spacing" aria-hidden="true"></span>
 <span class="essay-weight-anchor" id="weight" aria-hidden="true"></span>
@@ -122,7 +138,7 @@ main{width:100%;margin:0 auto}
 <img class="plate" src="media/essay-weight-comparison-v2.svg" width="1752" height="500" alt="무게 비교: 프리텐다드와 애플 산돌 고딕 네오의 문장 ‘무게의 밀도’를 각 세 가지 굵기로 비교" loading="lazy" decoding="async">
 </section>
 <section class="essay-motion-section" id="size-weight-motion" aria-label="크기와 무게 포스터 모션">
-<video class="plate essay-motion" src="media/essay-weight-station-v2.mp4" poster="media/essay-weight-station-v2.webp" width="1920" height="1280" preload="none" muted loop playsinline aria-label="크기와 무게 포스터 모션"></video>
+<video class="plate essay-motion" src="media/essay-weight-station-v3.mp4" poster="media/essay-weight-station-v3.webp" width="1920" height="1280" preload="none" muted loop playsinline aria-label="크기와 무게 포스터 모션"></video>
 </section>
 </main>
 <footer class="essay-footer" id="footer">
@@ -301,5 +317,26 @@ document.querySelector('.essay-back-top').addEventListener('click', event => {
   </g>
 </svg>
 </a>
+<script>
+(() => {
+ const slider = document.getElementById('essay-size');
+ const thumb = document.getElementById('essay-size-thumb');
+ const rows = [[document.getElementById('essay-size-type-0'),682.859,10306.6],[document.getElementById('essay-size-type-2'),691.844,10529.8]];
+ const render = () => {
+  const px = slider.valueAsNumber;
+  const scale = px / 200;
+  // Keep middle lettering, slider, and the inter-line gaps fixed.
+  // The growing outside lines drift left just enough to retain a safe right edge.
+  const inset = Math.max(0, (px - 200) * 0.52);
+  rows.forEach(([row,x,y]) => row.setAttribute('transform',
+   'translate(' + (x-inset) + ' ' + y + ') scale(' + scale + ') translate(' + (-x) + ' ' + (-y) + ')'));
+  thumb.setAttribute('cx', String((px - 100) * .97));
+  slider.setAttribute('aria-valuetext', px + 'px');
+ };
+ slider.addEventListener('input', render);
+ slider.addEventListener('change', render);
+ render();
+})();
+</script>
 </body>
 </html>
