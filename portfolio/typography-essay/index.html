@@ -212,10 +212,15 @@ main{width:100%;margin:0 auto}
     return;
    }
    path.removeAttribute('transform');
-   const target = n < 0 ? state.tight : state.to;
+   // Keep the Figma anchors and glyph outlines. For the first and third
+   // lines, a negative tracking change uses the same per-character advances
+   // as the positive side, in reverse: -4% to -20% is 16 points, not 74.
+   const symmetricTracking = j === 0 || j === 2;
+   const target = n < 0 && !symmetricTracking ? state.tight : state.to;
+   const amount = n < 0 && symmetricTracking ? frac * (-16 / 74) : frac;
    const d = n === 0 ? state.from : state.from.map((v,k) =>
     typeof v === 'string' || state.axes[k] !== axis ? v :
-    +(v + (target[k]-v)*frac).toFixed(4));
+    +(v + (target[k]-v)*amount).toFixed(4));
    path.setAttribute('d',d.join(' '));
   });
  };
