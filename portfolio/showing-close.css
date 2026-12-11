@@ -3,12 +3,11 @@
   all: unset;
   /* Match the close control in the supplied 1920-wide layout. */
   --close-size: max(24px, 2.5vw);
-  --close-top: max(14px, 3.489583vw);
-  --close-right: max(12px, 3.072917vw);
+  --close-inset: max(12px, 3.072917vw);
   box-sizing: border-box;
   position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + var(--close-top));
-  right: calc(env(safe-area-inset-right, 0px) + var(--close-right));
+  top: calc(env(safe-area-inset-top, 0px) + var(--close-inset));
+  right: calc(env(safe-area-inset-right, 0px) + var(--close-inset));
   z-index: 10000;
   display: grid;
   place-items: center;
