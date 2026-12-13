@@ -14,7 +14,7 @@
 @keyframes hero-d-switch{from{background-position:0 16.6666666667%}to{background-position:0 116.6666666667%}}
 .footer-display .type-flow .hero-d-frames{display:block;position:relative;flex:0 0 50%;min-width:0;height:100%}
 .footer-display .hero-d-frames::before{content:"";position:absolute;inset:auto 1.633% 0;height:63.545%;background:var(--portfolio-d-sprite) no-repeat 0 0/100% 700%;animation:hero-d-switch .84s steps(6,end) .24s infinite}
-.portfolio-footer-up{appearance:none;position:fixed;z-index:1000;top:50%;left:50%;translate:-50% -50%;display:grid;place-items:center;width:clamp(60px,5.2vw,96px);height:clamp(60px,5.2vw,96px);margin:0;padding:0;border:0;border-radius:50%;background:#111;color:#fff;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .16s ease,transform .16s ease,visibility .16s}
+.portfolio-footer-up{appearance:none;position:fixed;z-index:1000;bottom:clamp(100px,20vh,220px);left:50%;translate:-50% 50%;display:grid;place-items:center;width:clamp(52px,4.166667vw,90px);height:clamp(52px,4.166667vw,90px);margin:0;padding:0;border:0;border-radius:50%;background:#000;color:#fff;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .16s ease,transform .16s ease,visibility .16s}
 .portfolio-footer-up.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
 .portfolio-footer-up svg{display:block;width:46%;height:46%}
 .portfolio-footer-up.is-visible:not(:hover):not(:focus-visible){animation:portfolio-footer-float 2.35s ease-in-out infinite}

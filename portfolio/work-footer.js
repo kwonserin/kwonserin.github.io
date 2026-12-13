@@ -4,6 +4,7 @@
     const button = art.querySelector('.portfolio-footer-up');
     if (!button) return;
     const footer = art.closest('footer') || art;
+    const isWork = footer.classList.contains('portfolio-work-footer');
     document.body.append(button);
     let anchor = Math.max(0, window.scrollY);
     let goingUp = false;
@@ -18,7 +19,14 @@
       }
       // Wait until a meaningful part of the footer has entered the viewport.
       const rect = footer.getBoundingClientRect();
-      const footerInView = rect.top <= window.innerHeight - Math.min(88, rect.height * 0.3) && rect.bottom > 0;
+      let boundary = window.innerHeight - Math.min(88, rect.height * 0.3);
+      if (isWork) {
+        // The reference puts the center 146px into the 576px footer.
+        const bottom = rect.height * (430 / 576);
+        button.style.bottom = bottom + 'px';
+        boundary = window.innerHeight - bottom - button.offsetHeight / 2;
+      }
+      const footerInView = rect.top <= boundary && rect.bottom > 0;
       button.classList.toggle('is-visible', footerInView && !goingUp);
       const bounds = art.getBoundingClientRect();
       art.classList.toggle('footer-in-view', bounds.top < window.innerHeight && bounds.bottom > 0);

@@ -14,6 +14,8 @@
   width: var(--close-size);
   height: var(--close-size);
   border-radius: 50%;
+  background: #000;
+  color: #fff;
   opacity: 0;
   transform: translateY(-5px);
   visibility: hidden;
@@ -28,7 +30,9 @@
   inset: min(0px, calc((var(--close-size) - 44px) / 2));
   border-radius: inherit;
 }
-.showing-close svg g { filter: drop-shadow(0 1px 1px rgba(0,0,0,.7)); }
+.showing-close svg > rect { display: none; }
+.showing-close svg path { fill: currentColor; }
+.showing-close.is-on-dark { background: #fff; color: #000; }
 .showing-close.is-visible, .showing-close:focus-visible {
   opacity: 1;
   transform: none;
