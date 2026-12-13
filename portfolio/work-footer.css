@@ -14,15 +14,13 @@
 @keyframes hero-d-switch{from{background-position:0 16.6666666667%}to{background-position:0 116.6666666667%}}
 .footer-display .type-flow .hero-d-frames{display:block;position:relative;flex:0 0 50%;min-width:0;height:100%}
 .footer-display .hero-d-frames::before{content:"";position:absolute;inset:auto 1.633% 0;height:63.545%;background:var(--portfolio-d-sprite) no-repeat 0 0/100% 700%;animation:hero-d-switch .84s steps(6,end) .24s infinite}
-.portfolio-footer-up{appearance:none;position:absolute;z-index:3;top:50%;left:50%;translate:-50% -50%;display:grid;place-items:center;width:48px;height:48px;margin:0;padding:0;border:0;border-radius:50%;background:rgb(0 0 0 / 62%);color:#fff;cursor:pointer;backdrop-filter:blur(6px);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(7px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.portfolio-footer-up{appearance:none;position:fixed;z-index:1000;top:50%;left:50%;translate:-50% -50%;display:grid;place-items:center;width:clamp(60px,5.2vw,96px);height:clamp(60px,5.2vw,96px);margin:0;padding:0;border:0;border-radius:50%;background:#111;color:#fff;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .16s ease,transform .16s ease,visibility .16s}
 .portfolio-footer-up.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
-.portfolio-footer-up:hover{background:rgb(0 0 0 / 78%)}
-.portfolio-footer-up svg{display:block;width:24px;height:24px}
-.footer-display .portfolio-footer-up{top:69%}
-.portfolio-footer-up.is-visible:not(:hover):not(:focus-visible){animation:portfolio-footer-float 2.1s ease-in-out infinite}
-@keyframes portfolio-footer-float{0%,100%{transform:translateY(1.5px)}50%{transform:translateY(-2.5px)}}
+.portfolio-footer-up svg{display:block;width:46%;height:46%}
+.portfolio-footer-up.is-visible:not(:hover):not(:focus-visible){animation:portfolio-footer-float 2.35s ease-in-out infinite}
+@keyframes portfolio-footer-float{0%,100%{transform:translateY(5px)}50%{transform:translateY(-7px)}}
 .portfolio-footer-art:not(.footer-in-view) .portfolio-work-track,.portfolio-footer-art:not(.footer-in-view) .portfolio-work-cell::before,.portfolio-footer-art:not(.footer-in-view) .type-flow,.portfolio-footer-art:not(.footer-in-view) .hero-d-frames::before{animation-play-state:paused}
-@media(max-width:700px){.portfolio-work-footer{--work-unit:calc(100vw / 1200)}.portfolio-footer-up{width:44px;height:44px}}
+@media(max-width:700px){.portfolio-work-footer{--work-unit:calc(100vw / 1200)}}
 @media(prefers-reduced-motion:reduce){.portfolio-work-track,.portfolio-work-cell::before,.footer-display .hero-d-frames::before,.portfolio-footer-up.is-visible{animation:none!important}.portfolio-footer-up{transition:none}.portfolio-work-track{margin-left:0;width:200%}.portfolio-work-cell::before{background-size:100% 700%}}
 
 /* The footer sits flush with the preceding content; whitespace is inside the footer. */
