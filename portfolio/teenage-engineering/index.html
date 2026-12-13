@@ -18,6 +18,8 @@ if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
 </script>
 <link rel="stylesheet" href="../showing-close.css?v=3">
 <script src="../showing-close.js?v=1" defer></script>
+<link rel="stylesheet" href="/portfolio/work-footer.css?v=1">
+<script src="/portfolio/work-footer.js?v=1" defer></script>
 </head>
 <body>
 <main class="showcase">
@@ -57,9 +59,16 @@ if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
       <a href="#connect"><span class="visually-hidden">04 / Connect</span></a>
     </div>
   </nav>
-  <footer id="footer" class="thank-you">
-    <img src="media/thank-you.png" width="1793" height="328" alt="From sound to your beat. Thank you." loading="lazy">
-  </footer>
+  <footer id="footer" class="portfolio-work-footer" lang="en">
+  <nav class="portfolio-work-nav" aria-label="Browse projects">
+    <a href="/portfolio/typography-essay/" rel="prev" aria-label="Previous work: Typography Essay"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M21 12H3m6 6-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="portfolio-work-label">PREVIOUS WORK</span></a>
+    <a href="/portfolio/bridge/" rel="next" aria-label="Next work: BRIDGE"><span class="portfolio-work-label">NEXT WORK</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M3 12h18m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </nav>
+  <div class="portfolio-footer-art">
+    <div class="portfolio-work-type" aria-hidden="true"><div class="portfolio-work-track"><span class="portfolio-work-cell"></span><span class="portfolio-work-cell"></span></div></div>
+    <button class="portfolio-footer-up" type="button" aria-label="Back to top" title="Back to top"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M12 20V4m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</footer>
   </div>
 </main>
 <a class="showing-close" href="/portfolio/#projects" aria-label="쇼잉 닫고 프로젝트 목록으로 돌아가기" tabindex="-1">

@@ -57,6 +57,8 @@
 </style>
 <link rel="stylesheet" href="../showing-close.css?v=3">
 <script src="../showing-close.js?v=1" defer></script>
+<link rel="stylesheet" href="/portfolio/work-footer.css?v=1">
+<script src="/portfolio/work-footer.js?v=1" defer></script>
 </head>
 <body>
   <main class="showcase">
@@ -171,21 +173,16 @@
       <video class="media" data-play-in-view src="media/slogan-hero-logo.mp4" poster="media/slogan-refined.webp" muted loop playsinline preload="none"></video>
     </section>
   </main>
-<footer class="case-footer" id="footer" lang="en">
-  <img src="media/project-footer.svg" width="1920" height="503" alt="© 2026 Serin Kwon. BRIDGE is a student concept project." loading="lazy">
-  <a class="case-footer-top" href="#case-top" aria-label="Back to top"></a>
+<footer id="footer" class="portfolio-work-footer" lang="en">
+  <nav class="portfolio-work-nav" aria-label="Browse projects">
+    <a href="/portfolio/teenage-engineering/" rel="prev" aria-label="Previous work: Teenage Engineering"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M21 12H3m6 6-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="portfolio-work-label">PREVIOUS WORK</span></a>
+    <a href="/portfolio/for-me/" rel="next" aria-label="Next work: FOR-ME"><span class="portfolio-work-label">NEXT WORK</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M3 12h18m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </nav>
+  <div class="portfolio-footer-art">
+    <div class="portfolio-work-type" aria-hidden="true"><div class="portfolio-work-track"><span class="portfolio-work-cell"></span><span class="portfolio-work-cell"></span></div></div>
+    <button class="portfolio-footer-up" type="button" aria-label="Back to top" title="Back to top"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M12 20V4m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
 </footer>
-<script>
-document.querySelector('.case-footer-top').addEventListener('click', event => {
-  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-  const heading = document.getElementById('case-top');
-  if (!heading) return;
-  event.preventDefault();
-  heading.focus({preventScroll:true});
-  window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-});
-</script>
-
 <a class="showing-close" href="/portfolio/#projects" aria-label="쇼잉 닫고 프로젝트 목록으로 돌아가기" tabindex="-1">
 <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
   <rect y="48" width="48" height="48" rx="24" transform="rotate(-90 0 48)" fill="white" fill-opacity="0.2"/>
