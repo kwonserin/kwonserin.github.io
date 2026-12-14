@@ -26,3 +26,5 @@
 /* The footer sits flush with the preceding content; whitespace is inside the footer. */
 main:has(+ .portfolio-work-footer){padding-block-end:0;margin-block-end:0}
 .site-footer:has(.portfolio-footer-art){margin-block-start:0}
+
+.portfolio-project-credit{margin:0;padding:12px max(16px,calc(36 * var(--work-unit))) 20px;color:inherit;font:400 clamp(12px,1.05vw,18px)/1.4 Pretendard,Arial,sans-serif;letter-spacing:0}
