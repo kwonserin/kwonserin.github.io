@@ -1,0 +1,46 @@
+/* Shared fixed close link for portfolio case studies. */
+.showing-close {
+  all: unset;
+  /* Match the close control in the supplied 1920-wide layout. */
+  --close-size: max(24px, 2.5vw);
+  --close-inset: max(12px, 3.072917vw);
+  box-sizing: border-box;
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + var(--close-inset));
+  right: calc(env(safe-area-inset-right, 0px) + var(--close-inset));
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  width: var(--close-size);
+  height: var(--close-size);
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(-5px);
+  visibility: hidden;
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity .16s ease, transform .16s ease, visibility 0s .16s;
+}
+.showing-close svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.showing-close::after {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((var(--close-size) - 44px) / 2));
+  border-radius: inherit;
+}
+.showing-close svg > rect { display: none; }
+.showing-close svg path { fill: currentColor; }
+.showing-close.is-on-dark { background: #fff; color: #000; }
+.showing-close.is-visible, .showing-close:focus-visible {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+.showing-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 7px #262626; }
+@media (prefers-reduced-motion: reduce) {
+  .showing-close { transition: none; transform: none; }
+}
